@@ -1,4 +1,4 @@
-# Welcome to the `xmpp-cloud-auth` wiki!
+# Install instructions for `xmpp-cloud-auth`
 
 It currently contains the following topics:
 
