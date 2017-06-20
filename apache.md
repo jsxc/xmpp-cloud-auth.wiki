@@ -11,8 +11,8 @@
     ErrorLog ${APACHE_LOG_DIR}/nc_error.log
     CustomLog ${APACHE_LOG_DIR}/nc_access.log combined
 
-    ProxyPass /http-bind/ http://localhost:5280/http-bind/
-    ProxyPassReverse /http-bind/ http://localhost:5280/http-bind/
+    ProxyPass /http-bind/ https://xmpp.example.org:5280/http-bind/
+    ProxyPassReverse /http-bind/ https://xmpp.example.org:5280/http-bind/
 </VirtualHost>
 ```
 (Borrowed from the [JSXC documentation](https://github.com/jsxc/jsxc/wiki/Prepare-apache).)
