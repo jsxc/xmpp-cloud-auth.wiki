@@ -1,6 +1,6 @@
 # Setting up *Apache* with a *Let's Encrypt* certificate
 
-Apply this manually or with `cd /; patch -p1 < /wherever/you/put/this.diff`. Or copy the files below.
+Apply this manually or with `cd /; patch -p1 < /wherever/you/put/this.diff`. Or copy the [files below](#the-files-without-diff).
 
 ```diff
 --- a/etc/apache/sites-available/000-default.conf	2017-06-19 14:37:25.983133568 +0000
