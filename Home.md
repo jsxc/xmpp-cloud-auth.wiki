@@ -1,5 +1,14 @@
-# Install instructions for `xmpp-cloud-auth`
+# Install instructions for *xmpp-cloud-auth*
 
-It currently contains the following topics:
+How to set up *Nextcloud* with *Apache* and *Prosody* on *Debian*/*Ubuntu* with user management all done in Nextcloud.
 
-* [Using `xmpp-cloud-auth` with Nextcloud and Prosody](prosody)
+The following instructions assume a fresh Debian/Ubuntu installation. Please replace `example.org`, `192.0.2.2`, and `2001:db8::2` with your real domain and IPv4/IPv6 addresses. (If you are unlucky enough to hav
+e a provider which still does not support IPv6, just leave out the `AAAA` lines in your DNS configuration.)
+
+All operations are performed as root (after e.g. `sudo -s`) unless otherwise noted.
+
+1. [Installing the software](installing)
+1. [Setting up DNS entries](dns)
+1. [Configuring *Nextcloud*](nextcloud)
+1. [Setting up *Apache* with a *Let's Encrypt* certificate](apache)
+1. [Configuring *Prosody*](prosody)
