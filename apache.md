@@ -11,11 +11,17 @@
     ErrorLog ${APACHE_LOG_DIR}/nc_error.log
     CustomLog ${APACHE_LOG_DIR}/nc_access.log combined
 
-    ProxyPass /http-bind/ https://xmpp.example.org:5280/http-bind/
-    ProxyPassReverse /http-bind/ https://xmpp.example.org:5280/http-bind/
+    ProxyPass /http-bind/ https://xmpp.example.org:5281/http-bind/
+    ProxyPassReverse /http-bind/ https://xmpp.example.org:5281/http-bind/
+    ProxyPreserveHost On
+    SSLProxyEngine On
 </VirtualHost>
 ```
-(Borrowed from the [JSXC documentation](https://github.com/jsxc/jsxc/wiki/Prepare-apache).)
+(Based on the [JSXC documentation](https://github.com/jsxc/jsxc/wiki/Prepare-apache).)
+
+If *Nextcloud* and *Prosody* are on the same host, you can replace the Proxy URLs with
+`http://localhost:5280/http-bind/` and remove `SSLProxyEngine On`. This can help improve
+the performance.
 
 ### `/etc/apache/sites-available/www-example-org.conf`
 ```apache
@@ -85,4 +91,4 @@ adduser www-data ssl-cert
 service apache2 restart
 ```
 
-Next: [Configuring *Prosody*](prosody)
+Next: [Configuring *Prosody* (without authentication)](prosody)
