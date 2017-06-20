@@ -1,7 +1,7 @@
 # Setting up *Apache* with a *Let's Encrypt* certificate
 
 ## Create the following files
-### /etc/apache/sites-available/example-org.conf
+### `/etc/apache/sites-available/example-org.conf`
 ```apache
 <VirtualHost *:80>
     ServerName example.org
@@ -17,7 +17,7 @@
 ```
 (Borrowed from the [JSXC documentation](https://github.com/jsxc/jsxc/wiki/Prepare-apache).)
 
-### /etc/apache/sites-available/www-example-org.conf
+### `/etc/apache/sites-available/www-example-org.conf`
 ```apache
 <VirtualHost *:80>
    ServerName www.example.org
@@ -37,8 +37,8 @@ a2enmod proxy proxy_http
 a2ensite www-example-org example-org
 ```
 
-## Obtain the certificate and make HTTPS default.
-And fix the strange permissions `letsencrypt` creates.
+## Obtain the certificate and make HTTPS default
+…and fix the strange permissions `letsencrypt` creates.
 ```sh
 letsencrypt -d example.org -d www.example.org -m webmaster@example.org --redirect --hsts --uir
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
@@ -47,7 +47,7 @@ chmod -R g+rX /etc/letsencrypt/{archive,live}
 
 ## Make sure your certificate is renewed in time
 Create the following file.
-### /usr/local/sbin/auto-renew-letsencrypt
+### `/usr/local/sbin/auto-renew-letsencrypt`
 ```sh
 #!/bin/sh
 # Renew all Let's Encrypt certificates which are due for renewal
@@ -78,9 +78,11 @@ chmod 755 /usr/local/sbin/auto-renew-letsencrypt /etc/cron.d/auto-renew-letsencr
 ```
 :warning: The above code assumes to be run from `bash` (this is the default shell, so you only have to care if you changed your default shell)
 
-## Activate changes and certificate
+## Activate changes and certificate for *Apache*
+…after giving *Apache* the permission read the private key associated with the certificate.
 ```sh
-service apache2 reload
+adduser www-data ssl-cert
+service apache2 restart
 ```
 
 Next: [Configuring *Prosody*](prosody)
