@@ -14,4 +14,4 @@ _xmpp-server._tcp.example.org. SRV  10 1 5269 xmpp.example.org.
 
 If you plan to run everything on the same server, you can set the IP addresses of `xmpp.example.org` to those of `example.org`.
 
-Next: [Configuring *Nextcloud*](nextcloud)
+Next: [Setting up *Apache* with a *Let's Encrypt* certificate](apache)
