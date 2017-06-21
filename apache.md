@@ -92,7 +92,7 @@ adduser www-data ssl-cert
 service apache2 restart
 ```
 
-## Separate *Nextcloud* and *Prosody* hosts
+## Separate *Nextcloud* and XMPP hosts
 If you have two hosts, then at this point, you need to `rsync` (or similar) `/etc/letsencrypt` to the XMPP server. Also replace the `service prosody reload` line in the [cron job above](#usrlocalsbinauto-renew-letsencrypt) with a command that syncs the certificates and reloads them on the XMPP server.
 
-Next: [Configuring *Prosody* (without authentication)](prosody)
+Next: Either [Configuring *Prosody* (without authentication)](prosody) **or** [Configuring *ejabberd* (without authentication)](ejabberd)
