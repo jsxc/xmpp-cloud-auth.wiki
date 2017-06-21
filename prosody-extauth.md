@@ -46,4 +46,10 @@ log=/var/log/prosody
 #debug
 ```
 
+:warning: Anyone knowing the API token can authenticate as any user to the XMPP server. So please make sure it does not fall into the wrong hands. This also means that any file with it should be protected from prying eyes:
+```sh
+chown prosody:prosody /etc/external_cloud.conf
+chmod 600 /etc/external_cloud.conf
+```
+
 Next: Enjoy your fully *JSXC*-chat-enabled *Nextcloud*!
