@@ -1,9 +1,9 @@
 # Configuring *Prosody* (without authentication)
 If you have two machines, this is all done on the XMPP server, obviously.
 
-(Authentication will be completed once Nextcloud is ready, in [Adding authentication to *Prosody*](prosody-extauth).)
+(Authentication will be completed once *Nextcloud* is ready, in [Adding authentication to *Prosody*](prosody-extauth).)
 
-Replace the Prosody configuration file with the following contents (a diff to the default configuration file is [below](#diff)).
+Replace the *Prosody* configuration file with the following contents (a diff to the default configuration file is [below](#diff)).
 ## `/etc/prosody/prosody.cfg.lua`
 ```lua
 -- Prosody Example Configuration File
@@ -216,9 +216,11 @@ Include "conf.d/*.cfg.lua"
 ```
 
 ### Diff
+Here is the set of changes I applied to the default configuration file.
+If you installed the above file, then you can ignore this.
 ```diff
---- /tmp/prosody.cfg.lua.FCS	2017-06-21 10:33:17.555267319 +0200
-+++ /tmp/prosody.cfg.lua	2017-06-21 10:33:17.439270144 +0200
+--- a/etc/prosody/prosody.cfg.lua	2017-06-21 10:33:17.555267319 +0200
++++ b/etc/prosody/prosody.cfg.lua	2017-06-21 10:33:17.439270144 +0200
 @@ -26,6 +26,9 @@
  -- For more information see: http://prosody.im/doc/libevent
  --use_libevent = true;

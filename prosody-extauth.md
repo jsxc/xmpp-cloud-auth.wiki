@@ -56,4 +56,6 @@ chmod 600 /etc/external_cloud.conf
 
 ## Log out and back in
 
+If it works, you can turn on "Activate time-limited tokens" in the Nextcloud JSXC admin page. This will reduce some round-trips and therefore improve the speed.
+
 Next: Enjoy your fully *JSXC*-chat-enabled *Nextcloud*!
