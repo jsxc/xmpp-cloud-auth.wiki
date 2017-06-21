@@ -1,4 +1,5 @@
 # Configuring *Prosody* (without authentication)
+If you have two machines, this is all done on the XMPP server, obviously.
 
 (Authentication will be completed once Nextcloud is ready, in [Adding authentication to *Prosody*](prosody-extauth).)
 

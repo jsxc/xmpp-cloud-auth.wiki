@@ -1,6 +1,7 @@
 # Adding authentication to *Prosody*
 
 *Prosody* already works, but does not yet know about the *Nextcloud* users (or any users, for that matter). It is time to change this.
+Run the commands on the XMPP server, if you have two machines.
 
 Create the following file, using the template in `/opt/xmpp-cloud-auth/external_cloud.conf`. Please verify that
 - the `url` variable has the same value as the "API URL" field in the *Nextcloud* JSXC admin page you kept open in the [previous step](nextcloud)
@@ -51,5 +52,7 @@ log=/var/log/prosody
 chown prosody:prosody /etc/external_cloud.conf
 chmod 600 /etc/external_cloud.conf
 ```
+
+## Log out and back in
 
 Next: Enjoy your fully *JSXC*-chat-enabled *Nextcloud*!

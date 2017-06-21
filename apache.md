@@ -1,4 +1,5 @@
 # Setting up *Apache* with a *Let's Encrypt* certificate
+Run this on the *Nextcloud* host, if you have two separate servers.
 
 ## Create the following files
 ### `/etc/apache/sites-available/example-org.conf`
@@ -90,5 +91,8 @@ chmod 755 /usr/local/sbin/auto-renew-letsencrypt /etc/cron.d/auto-renew-letsencr
 adduser www-data ssl-cert
 service apache2 restart
 ```
+
+## Separate *Nextcloud* and *Prosody* hosts
+If you have two hosts, then at this point, you need to `rsync` (or similar) `/etc/letsencrypt` to the XMPP server. Also replace the `service prosody reload` line in the [cron job above](#usr-local-sbin-auto-renew-letsencrypt) with a command that syncs the certificates and reloads them on the XMPP server.
 
 Next: [Configuring *Prosody* (without authentication)](prosody)
