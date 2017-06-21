@@ -10,6 +10,6 @@ All operations are performed as root (after e.g. `sudo -s`) unless otherwise not
 1. [Installing the software](installing)
 1. [Setting up DNS entries](dns)
 1. [Setting up *Apache* with a *Let's Encrypt* certificate](apache)
-1. [Configuring *Prosody* (without authentication)](prosody)
+1. Configuring **either** [*Prosody*](prosody) **or** [*ejabberd*](ejabberd) (without authentication)
 1. [Configuring *Nextcloud*](nextcloud)
-1. [Adding authentication to *Prosody*](prosody-extauth)
+1. Adding authentication to **either** [*Prosody*](prosody-extauth) **or** [*ejabberd*](ejabberd-extauth)

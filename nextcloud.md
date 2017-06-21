@@ -9,4 +9,4 @@
   - "Save settings" at the bottom
   - Keep this page open, you will need its "External authentication" information for the next step
 
-Next: Either [Adding authentication to *Prosody*](prosody-extauth) **or** [Adding authentication to *ejabberd*](ejabberd-extauth)
+Next: Adding authentication to **either** [*Prosody*](prosody-extauth) **or** [*ejabberd*](ejabberd-extauth)
