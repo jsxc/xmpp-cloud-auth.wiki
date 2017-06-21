@@ -1,4 +1,4 @@
-# Install instructions for *xmpp-cloud-auth*
+# Installation instructions for *xmpp-cloud-auth*
 
 How to set up *Nextcloud* with *Apache* and *Prosody* on *Debian*/*Ubuntu* with user management all done in Nextcloud.
 
