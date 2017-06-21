@@ -17,7 +17,7 @@ apt install nextcloud-files letsencrypt prosody-letsencrypt-apache apache2 libap
 This might be the same machine as above.
 If you prefer to run *ejabberd*, use the next section.
 ```sh
-apt install prosody lua-zlib lua-lpty git
+apt install prosody lua-lpty git
 cd /opt
 git clone https://github.com/jsxc/xmpp-cloud-auth
 ```

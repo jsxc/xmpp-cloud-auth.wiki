@@ -55,7 +55,7 @@ modules_enabled = {
 	
 	-- These are commented by default as they have a performance impact
 		--"privacy"; -- Support privacy lists
-		"compression"; -- Stream compression (Debian: requires lua-zlib module to work)
+		--"compression"; -- Stream compression (Debian: requires lua-zlib module to work)
 
 	-- Nice to have
 		"version"; -- Replies to server version requests
@@ -231,15 +231,6 @@ If you installed the above file, then you can ignore this.
  -- This is the list of modules Prosody will load on startup.
  -- It looks for mod_modulename.lua in the plugins folder, so make sure that exists too.
  -- Documentation on modules can be found at: http://prosody.im/doc/modules
-@@ -44,7 +47,7 @@
- 	
- 	-- These are commented by default as they have a performance impact
- 		--"privacy"; -- Support privacy lists
--		--"compression"; -- Stream compression (Debian: requires lua-zlib module to work)
-+		"compression"; -- Stream compression (Debian: requires lua-zlib module to work)
- 
- 	-- Nice to have
- 		"version"; -- Replies to server version requests
 @@ -52,14 +55,14 @@
  		"time"; -- Let others know the time here on this server
  		"ping"; -- Replies to XMPP pings with pongs
