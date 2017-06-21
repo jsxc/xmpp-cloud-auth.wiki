@@ -32,6 +32,7 @@ url=https://example.org/index.php/apps/ojsxc/ajax/externalApi.php
 
 # Secret: API token
 # Shown in the Nextcloud JSXC administration settings
+# :warning: Should not fall into the wrong hands!
 #
 #secret=0123456789ABCDEF
 secret=CHANGEME
