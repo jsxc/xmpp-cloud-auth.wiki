@@ -77,7 +77,7 @@ between 00:00 and 05:59 (to be easy on the Let's Encrypt servers).
 
 ```sh
 echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root /usr/local/sbin/auto-renew-letsencrypt" > /etc/cron.d/auto-renew-letsencrypt
-chmod 755 /usr/local/sbin/auto-renew-letsencrypt /etc/cron.d/auto-renew-letsencrypt
+chmod 755 /usr/local/sbin/auto-renew-letsencrypt
 ```
 :warning: The above code assumes to be run from `bash` (this is the default shell, so you only have to care if you changed your default shell)
 
