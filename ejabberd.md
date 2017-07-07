@@ -7,7 +7,7 @@ If you have two machines, this is all done on the XMPP server, obviously.
 *ejabberd* cannot deal with separate private key/certificate files
 ```sh
 cd /etc/ejabberd
-cat /etc/letsencrypt/live/example.org/privkey.pem /etc/letsencrypt/live/example.org/fullchain.pem > ejabberd.pem
+cat /etc/letsencrypt/live/example.org/{privkey,fullchain}.pem > ejabberd.pem
 chown ejabberd:ejabberd ejabberd.pem
 chmod 640 ejabberd.pem
 ```
