@@ -56,7 +56,7 @@ chmod -R g+rX /etc/letsencrypt/{archive,live}
 Create the following file.
 ### `/usr/local/sbin/auto-renew-letsencrypt`
 ```sh
-#!/bin/sh
+#!/bin/bash
 # Renew all Let's Encrypt certificates which are due for renewal
 t=`mktemp`
 # Try to be quiet unless an error is returned
