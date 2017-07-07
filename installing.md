@@ -10,7 +10,7 @@ and follow the [instructions for the `occ db:convert-type` command](https://docs
 echo "deb [arch=amd64] https://repo.morph027.de/nextcloud jessie main" > /etc/apt/sources.list.d/morph027-nextcloud.list
 wget -q -O - https://repo.morph027.de/gpg.key | apt-key add -
 apt update
-apt install nextcloud-files letsencrypt prosody-letsencrypt-apache apache2 libapache2-mod-php php-gd php-json php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip php-sqlite3
+apt install nextcloud-files letsencrypt python-letsencrypt-apache apache2 libapache2-mod-php php-gd php-json php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip php-sqlite3
 ```
 
 ## On the XMPP server: For *Prosody* installations
