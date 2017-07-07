@@ -59,12 +59,8 @@ Create the following file.
 #!/bin/sh
 # Renew all Let's Encrypt certificates which are due for renewal
 t=`mktemp`
-# Try to be quiet
-letsencrypt renew > $t
-r=$?
-if [ $r -ne 0 ]; then
-  cat $t
-fi
+# Try to be quiet unless an error is returned
+letsencrypt renew > $t || cat $t
 # Hooks are not yet supported by `letsencrypt` shipping with Ubuntu 16.04 LTE
 # Crudely emulate --renew-hook; breaks if diagnostic messages change
 if grep -q "The following certs have been renewed" $t; then
