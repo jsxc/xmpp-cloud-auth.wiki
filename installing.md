@@ -17,14 +17,14 @@ apt install nextcloud-files letsencrypt python-letsencrypt-apache apache2 libapa
 This might be the same machine as above.
 If you prefer to run *ejabberd*, use the next section.
 ```sh
-apt install prosody lua-lpty git
+apt install prosody lua-lpty git python-bcrypt
 cd /opt
 git clone https://github.com/jsxc/xmpp-cloud-auth
 ```
 
 ## On the XMPP server: For *ejabberd* installations
 ```sh
-apt install ejabberd git
+apt install ejabberd git python-bcrypt
 cd /opt
 git clone https://github.com/jsxc/xmpp-cloud-auth
 ```
