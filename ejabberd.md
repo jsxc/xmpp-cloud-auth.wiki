@@ -20,7 +20,7 @@ followed by `service ejabberd reload`.
 uses a built-in authentication cache, which is enabled by default, but not (yet) documented in the
 [*ejabberd* configuration documentation](https://docs.ejabberd.im/admin/configuration/).
 This cache interferes with multiple valid passwords (app passwords, tokens) and thus needs to be
-deactivated with `use_auth_cache: false`.
+deactivated with `auth_use_cache: false`.
 
 ## `/etc/ejabberd/ejabberd.yml`
 If you run a recent *ejabberd*, replace its configuration file with the following contents.
