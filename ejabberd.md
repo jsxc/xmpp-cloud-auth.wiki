@@ -16,6 +16,12 @@ To make sure this is also executed on every *Let's Encrypt* certificate update, 
 [Let's Encrypt cron job](apache#usrlocalsbinauto-renew-letsencrypt) should be replaced by the code above,
 followed by `service ejabberd reload`.
 
+:warning: Starting with *ejabberd 17.06* (has a security problem, please update to 17.07), *ejabberd*
+uses a built-in authentication cache, which is enabled by default, but not (yet) documented in the
+[*ejabberd* configuration documentation](https://docs.ejabberd.im/admin/configuration/).
+This cache interferes with multiple valid passwords (app passwords, tokens) and thus needs to be
+deactivated with `use_auth_cache: false`.
+
 ## `/etc/ejabberd/ejabberd.yml`
 If you run a recent *ejabberd*, replace its configuration file with the following contents.
 If you run an older version, just apply the [diffs below](#diff)), as e.g. the shaping/access syntax has changed.
@@ -284,6 +290,7 @@ s2s_protocol_options:
 ## extauth_program: "/path/to/authentication/script"
 auth_method: external
 extauth_program: "/opt/xmpp-cloud-auth/external_cloud.sh"
+use_auth_cache: false
 
 ##
 ## Authentication using ODBC
@@ -834,12 +841,13 @@ If you installed the above file, you can ignore this.
  
  ##
  ## Store the plain passwords or hashed for SCRAM:
-@@ -239,6 +260,8 @@
+@@ -239,6 +260,9 @@
  ##
  ## auth_method: external
  ## extauth_program: "/path/to/authentication/script"
 +auth_method: external
 +extauth_program: "/opt/xmpp-cloud-auth/external_cloud.sh"
++use_auth_cache: false
  
  ##
  ## Authentication using ODBC
