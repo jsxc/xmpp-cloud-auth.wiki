@@ -125,6 +125,17 @@ hosts:
 ###   ===============
 ###   LISTENING PORTS
 
+## The HTTP hosts which are allowed to forward packets
+## (Forwarding is not disallowed for others, but only for those, the address
+## in the `X-Forwarded-For:` header is taken as the real originator for
+## access control and logging purposes.)
+## Depending on your environment, one of these values will work, none hurts.
+trusted_proxies:
+  - "127.0.0.1"
+  - "::1"
+  - "localhost"
+  - "::FFFF:127.0.0.1"
+
 ##
 ## listen: The ports ejabberd will listen on, which service each is handled
 ## by and what options to start it with.
