@@ -3,7 +3,7 @@
 *Prosody* already works, but does not yet know about the *Nextcloud* users (or any users, for that matter). It is time to change this.
 Run the commands on the XMPP server, if you have two machines.
 
-Create the following file, using the template in `/opt/xmpp-cloud-auth/external_cloud.conf`. Please verify that
+Create the following file, using the template in `/opt/xmpp-cloud-auth/xcauth.conf`. Please verify that
 - the `url` variable has the same value as the "API URL" field in the *Nextcloud* JSXC admin page you kept open in the [previous step](nextcloud)
 - the `secret` variable uses the value from "Secure API token" ibidem
 
