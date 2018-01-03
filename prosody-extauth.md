@@ -7,10 +7,10 @@ Create the following file, using the template in `/opt/xmpp-cloud-auth/external_
 - the `url` variable has the same value as the "API URL" field in the *Nextcloud* JSXC admin page you kept open in the [previous step](nextcloud)
 - the `secret` variable uses the value from "Secure API token" ibidem
 
-## `/etc/external_cloud.conf`
+## `/etc/xcauth.conf`
 
 ```sh
-# Example external_cloud.py configuration file
+# Example xcauth.py configuration file
 #
 # Preferably put this in /etc,
 # and make it readable only for the user the XMPP server is running under
@@ -50,8 +50,8 @@ log=/var/log/prosody
 
 :warning: Anyone knowing the API token can authenticate as any user to the XMPP server. So please make sure it does not fall into the wrong hands. This also means that any file with it should be protected from prying eyes:
 ```sh
-chown prosody:prosody /etc/external_cloud.conf
-chmod 600 /etc/external_cloud.conf
+chown prosody:prosody /etc/xcauth.conf
+chmod 600 /etc/xcauth.conf
 ```
 
 ## Log out and back in
