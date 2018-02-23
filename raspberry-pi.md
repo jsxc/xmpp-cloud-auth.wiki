@@ -25,7 +25,7 @@ tar xvfj nextcloud-13.0.0.tar.bz2
 Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
 ```apache
 <VirtualHost *:80>
-  Servername XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  ServerName XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
   DocumentRoot /var/www/nextcloud
   ErrorLog ${APACHE_LOG_DIR}/error.log
   CustomLog ${APACHE_LOG_DIR}/access.log combined
