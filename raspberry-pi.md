@@ -23,7 +23,7 @@ tar xvfj nextcloud-13.0.0.tar.bz2
 ## Konfiguration von Apache inklusive HTTPS
 
 Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
-```
+```apache
 <VirtualHost *:80>
   Servername XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
   DocumentRoot /var/www/nextcloud
@@ -51,7 +51,7 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
 
 Die Konfiguration freigeben:
 
-```
+```sh
 a2enmod headers env dir mime proxy proxy_http
 a2ensite cloud
 ```
@@ -338,7 +338,7 @@ listen:
 ```
 
 Erzeuge `/etc/xcauth.conf` mit folgendem Inhalt:
-```
+```tcl
 # Example xcauth.py configuration file
 #
 # Preferably put this in /etc,
