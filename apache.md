@@ -53,31 +53,12 @@ chmod -R g+rX /etc/letsencrypt/{archive,live}
 ```
 
 ## Make sure your certificate is renewed in time
-Create the following file.
-### `/usr/local/sbin/auto-renew-letsencrypt`
-```sh
-#!/bin/bash
-# Renew all Let's Encrypt certificates which are due for renewal
-t=`mktemp`
-# Try to be quiet unless an error is returned
-letsencrypt renew > $t || cat $t
-# Hooks are not yet supported by `letsencrypt` shipping with Ubuntu 16.04 LTE
-# Crudely emulate --renew-hook; breaks if diagnostic messages change
-if grep -q "The following certs have been renewed" $t; then
-  chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
-  chmod -R g+rX /etc/letsencrypt/{archive,live}
-  service apache2 reload
-  service prosody reload
-fi
-rm $t
-```
 
 Make the command executable and run it at a random time every night
 between 00:00 and 05:59 (to be easy on the Let's Encrypt servers).
 
 ```sh
-echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root /usr/local/sbin/auto-renew-letsencrypt" > /etc/cron.d/auto-renew-letsencrypt
-chmod 755 /usr/local/sbin/auto-renew-letsencrypt
+echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root letsencrypt renew" > /etc/cron.d/auto-renew-letsencrypt
 ```
 :warning: The above code assumes to be run from `bash` (this is the default shell, so you only have to care if you changed your default shell)
 
