@@ -392,6 +392,11 @@ service ejabberd restart
 
 :cry: Für Videochat ist ein STUN-, besser TURN-Server notwendig, der zwischen Nutzern hinter NAT vermittelt. Der lässt sich aber nicht einfach hinter einer dynamischen IP-Adresse aufsetzen. Deshalb verraten wir euch auf Anfrage Zugangsdaten zu `turn.jsxc.ch`.
 
+
+## :eyes: Ausprobieren: Chat mit der eigenen Domain
+
+Jetzt heissen die User `user1@irgendwas.nice.ch`, sowohl für XMPP als auch für Nextcloud. Jetzt fehlen nur noch die Mailadressen…
+
 ## Anwendungen
 
 * Nextcloud: Files
