@@ -47,7 +47,7 @@ a2ensite www-example-org example-org
 ## Obtain the certificate and make HTTPS default
 …and fix the strange permissions `letsencrypt` creates.
 ```sh
-letsencrypt -d example.org -d www.example.org -m webmaster@example.org --redirect --hsts --uir --staple-ocsp
+letsencrypt -d example.org -d www.example.org -d userdata.example.org -d conference.example.org -d pubsub.example.org -m webmaster@example.org --redirect --hsts --uir --staple-ocsp
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX /etc/letsencrypt/{archive,live}
 ```
