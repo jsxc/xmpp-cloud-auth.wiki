@@ -50,12 +50,26 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
  SetEnv HTTP_HOME /var/www/nextcloud
 </Directory>
 ```
+Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
+```apache
+<VirtualHost *:80>
+  ServerName userdata.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  DocumentRoot /var/www/userdata
+  ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
+  CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
+  ProxyPass / http://localhost:5288/
+  ProxyPassReverse / http://localhost:5288/
+  ProxyPreserveHost On
+</VirtualHost>
+```
 
-Die Konfiguration freigeben:
+Die Konfiguration fertigstellen:
 
 ```sh
+mkdir --mode=660 /var/www/userdata
+chown ejabberd:ejabberd /var/www/userdata
 a2enmod headers env dir mime proxy proxy_http
-a2ensite cloud
+a2ensite userdata
 ```
 
 HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
