@@ -1,5 +1,7 @@
 # Aufsetzen von Nextcloud+JSXC auf dem Raspberry Pi
 
+(oder einem anderen Rechner mit Debian *stretch*)
+
 ## Aufsetzen von Nextcloud 13 mit Webserver und Let's Encrypt
 
 * Login mit `ssh` (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))
