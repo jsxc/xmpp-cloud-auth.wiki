@@ -88,7 +88,7 @@ apache2ctl start
 
 ## Nextcloud konfigurieren
 
-Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (in *social*) installieren.
+Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (*JavaScript XMPP Client* in *social*) installieren.
 
 Zwei Benutzer anlegen.
 
@@ -102,7 +102,7 @@ Dazu am besten zwei verschiedene Rechner verwenden (notwendig zum Test von Video
 
 ## Föderierten Chat aktivieren
 
-`Nextcloud`→`Einstellungen`→`JSXC`: Managed Chat aktivieren
+`Nextcloud`→`Einstellungen`→`JavaScript XMPP Client`: Managed Chat aktivieren
 
 ## :eyes: Ausprobieren: Föderierten Chat
 
@@ -116,7 +116,7 @@ Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `
 
 ## Eigenen XMPP-Server auf dem Raspberry Pi unter der eigenen Domain aufsetzen
 
-`/etc/ejabberd/ejabberd.conf` wie folgt füllen:
+`/etc/ejabberd/ejabberd.yml` wie folgt füllen:
 ```yaml
 define_macro:
  'CIPHERS': "ECDH:DH:!3DES:!aNULL:!eNULL:!MEDIUM@STRENGTH:!AES128"
@@ -352,9 +352,13 @@ listen:
     port: 5280
     ip: "::"
     module: ejabberd_http
-    request_handlers:
-      "/ud": mod_http_upload
     http_bind: true # Will map to "/http-bind"
+  -
+    port: 5288
+    ip: "::"
+    module: ejabberd_http
+    request_handlers:
+      "": mod_http_upload
 ```
 
 Erzeuge `/etc/xcauth.conf` mit folgendem Inhalt:
@@ -377,7 +381,7 @@ type=ejabberd
 #
 url=https://XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX/index.php/apps/ojsxc/ajax/externalApi.php
 
-# Secret: API token
+# Secret: Secure API token
 # Shown in the Nextcloud JSXC administration settings
 # :warning: Should not fall into the wrong hands!
 #
@@ -397,8 +401,6 @@ log=/var/log/xcauth
 Und führe folgende Kommandi aus:
 
 ```
-mkdir /var/userdata
-chown ejabberd /var/userdata
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 cd /opt
