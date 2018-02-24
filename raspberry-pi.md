@@ -10,7 +10,7 @@
 
 * Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
-echo deb http://mirror.uni-konstanz.de/debian stretch-backports main > /etc/sources.list.d/backports.list
+echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
 apt update
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
 apt install python-certbot-apache ejabberd git python-bcrypt
