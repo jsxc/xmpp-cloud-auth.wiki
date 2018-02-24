@@ -1,10 +1,31 @@
-# Aufsetzen von Nextcloud+JSXC auf dem Raspberry Pi
+# Aufsetzen von Nextcloud+JSXC+ejabberd auf dem Raspberry Pi
 
-(oder einem anderen Rechner mit Debian *stretch*)
+(oder einem anderen Rechner mit [Debian](https://www.debian.org) *Stretch*)
+
+## Raspberry Pi daheim nutzen
+
+* Router:
+  - Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
+  - DynDNS-Provider aktivieren und [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns)  
+    Wenn die restlichen DNS-Einträge nicht möglich sind, dann ist trotzdem Text- und Videochat 1:1 möglich;
+    Einschränkungen existieren bei:
+    * Gruppenchats: Sind nur zwischen den lokalen Nutzern möglich; Mitglieder aus der Föderation können nicht teilnehmen.
+    * Auf XMPP aufbauende soziale Netzwerkfunktionen wie sie z.B. von
+      [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
+      zur Verfügung gestellet werden, können nicht
+      genutzt werden (die Chatfunktionen von Movim sind davon nicht betroffen).
+  - Ports 80, 443, 5222 und 5269 vom Router auf den Raspberry Pi weiterleiten
+* Raspberry Pi:
+  - [Raspbian](http://raspbian.org/) *Stretch* installieren.
+  - Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden (nachdem die Dateien kopiert wurden)
+
+In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den beim DynDNS-Provider registrierten Servernamen ersetzt werden.
 
 ## Aufsetzen von Nextcloud 13 mit Webserver und Let's Encrypt
 
-* Login mit `ssh` (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))
+* Login mit `ssh` (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
+  Username: "pi"
+  Passwort: "raspberry"
 * Passwort ändern (`passwd`)
 * Die folgenden Tätigkeiten als Superuser, sofern nichts Anderes angegeben: `sudo -s`
 
@@ -15,7 +36,6 @@ apt update
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
 apt install python-certbot-apache ejabberd git python-bcrypt
 ```
-
 
 * Download von Nextcloud 13.0.0: (Alternativ [Download der aktuellsten Version von Nextcloud](https://nextcloud.com/install/#instructions-server) und Transfer auf den Raspberry Pi)
 ```
@@ -30,7 +50,7 @@ chown -R www-data:www-data nextcloud
 Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
 ```apache
 <VirtualHost *:80>
-  ServerName XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  ServerName SERVERNAME
 
   DocumentRoot /var/www/nextcloud
   ErrorLog ${APACHE_LOG_DIR}/error.log
@@ -56,9 +76,9 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
 Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
 ```apache
 <VirtualHost *:80>
-  ServerName userdata.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  ServerName userdata.SERVERNAME
   # Mostly to satisfy certbot
-  ServerAlias www.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX conference.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX pubsub.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  ServerAlias www.SERVERNAME conference.SERVERNAME pubsub.SERVERNAME
   DocumentRoot /var/www/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
   CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
@@ -80,8 +100,9 @@ a2ensite userdata
 HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren (`SERVERNAME` durchgängig ersetzen):
 
 ```
+S=SERVERNAME
 apache2ctl stop
-certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d SERVERNAME -d userdata.SERVERNAME -d conference.SERVERNAME -d www.SERVERNAME -d pubsub.SERVERNAME
+certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $SERVERNAME -d userdata.$SERVERNAME -d conference.$SERVERNAME -d www.$SERVERNAME -d pubsub.$SERVERNAME
 echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root certbot renew --quiet" > /etc/cron.d/auto-renew-letsencrypt
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX /etc/letsencrypt/{archive,live}
@@ -137,7 +158,7 @@ s2s_dhfile: 'DHFILE'
 c2s_dhfile: 'DHFILE'
 
 hosts:
-  - "XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX"
+  - "SERVERNAME"
 
 loglevel: 4
 log_rotate_size: 10485760
@@ -381,7 +402,7 @@ type=ejabberd
 # URL: Where JSXC for Nextcloud (>=3.2.0) can be queried
 # Shown in the Nextcloud JSXC administration settings
 #
-url=https://XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX/index.php/apps/ojsxc/ajax/externalApi.php
+url=https://SERVERNAME/index.php/apps/ojsxc/ajax/externalApi.php
 
 # Secret: Secure API token
 # Shown in the Nextcloud JSXC administration settings
@@ -416,8 +437,8 @@ service ejabberd restart
 
 Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
 * XMPP-Domain: Endung von `jsxc.ch` auf `nice.ch` ändern
-* BOSH-URL: Auf `https://XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX/http-bind/` ändern
-* External Services: Löschen, dafür `userdata.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX`
+* BOSH-URL: Auf `https://SERVERNAMEN/http-bind/` ändern
+* External Services: Löschen, dafür `userdata.SERVERNAME`
 Der Rest ist von der Nutzung mit dem Managed Server schon richtig gesetzt.
 
 :cry: Für Videochat ist ein STUN-, besser TURN-Server notwendig, der zwischen Nutzern hinter NAT vermittelt. Der lässt sich aber nicht einfach hinter einer dynamischen IP-Adresse aufsetzen. Deshalb bleibt der auf `turn.jsxc.ch` gesetzt.
@@ -445,16 +466,6 @@ Jetzt heissen die User `user1@irgendwas.nice.ch`, sowohl für XMPP als auch für
   - [Dino (Linux)](https://github.com/dino/dino/wiki/Distribution-Packages) (experimentell: [MacOS X](https://github.com/dino/dino/issues/195), Windows)
   - [Monal (iOS, MacOS X)](https://monal.im)
   - [Gajim (Linux, Windows)](https://gajim.org/)
-
-## Raspberry Pi daheim nutzen
-
-* Router:
-  - Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
-  - DynDNS-Provider aktivieren und [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns)
-  - Ports (80), 443, 5222 und 5269 auf den Raspberry Pi weiterleiten
-* Raspberry Pi:
-  - Hostnamen an den DynDNS-Namen anpassen
-  - Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden (nachdem die Dateien kopiert wurden)
 
 :sunglasses: Den eigenen Server geniessen!
 
