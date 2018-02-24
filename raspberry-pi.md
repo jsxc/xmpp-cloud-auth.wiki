@@ -414,7 +414,13 @@ chmod 640 /etc/xcauth.conf
 service ejabberd restart
 ```
 
-:cry: Für Videochat ist ein STUN-, besser TURN-Server notwendig, der zwischen Nutzern hinter NAT vermittelt. Der lässt sich aber nicht einfach hinter einer dynamischen IP-Adresse aufsetzen. Deshalb verraten wir euch auf Anfrage Zugangsdaten zu `turn.jsxc.ch`.
+Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
+* XMPP-Domain: Endung von `jsxc.ch` auf `nice.ch` ändern
+* BOSH-URL: Auf `https://XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX/http-bind/` ändern
+* External Services: Löschen, dafür `userdata.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX`
+Der Rest ist von der Nutzung mit dem Managed Server schon richtig gesetzt.
+
+:cry: Für Videochat ist ein STUN-, besser TURN-Server notwendig, der zwischen Nutzern hinter NAT vermittelt. Der lässt sich aber nicht einfach hinter einer dynamischen IP-Adresse aufsetzen. Deshalb bleibt der auf `turn.jsxc.ch` gesetzt.
 
 
 ## :eyes: Ausprobieren: Chat mit der eigenen Domain
