@@ -121,9 +121,9 @@ Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `
 `/etc/ejabberd/ejabberd.yml` wie folgt füllen:
 ```yaml
 define_macro:
- 'CIPHERS': "ECDH:DH:!3DES:!aNULL:!eNULL:!MEDIUM@STRENGTH:!AES128"
- 'TLSOPTS':
-  - "no_sslv3"
+  'CIPHERS': "ECDH:DH:!3DES:!aNULL:!eNULL:!MEDIUM@STRENGTH:!AES128"
+  'TLSOPTS':
+    - "no_sslv3"
   # generated with: openssl dhparam -out dhparams.pem 2048
   'DHFILE': "/etc/ejabberd/dhparams.pem" 
 
