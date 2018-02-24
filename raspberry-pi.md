@@ -11,7 +11,7 @@
 * Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
-apt install certbot ejabberd git python-bcrypt
+apt install python-certbot-apache ejabberd git python-bcrypt
 ```
 
 
