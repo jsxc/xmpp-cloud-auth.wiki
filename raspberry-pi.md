@@ -88,7 +88,7 @@ apache2ctl start
 
 ## Nextcloud konfigurieren
 
-Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App installieren.
+Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (in *social*) installieren.
 
 Zwei Benutzer anlegen.
 
