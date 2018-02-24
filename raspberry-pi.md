@@ -19,7 +19,8 @@ apt install python-certbot-apache ejabberd git python-bcrypt
 ```
 cd /var/www
 wget https://download.nextcloud.com/server/releases/nextcloud-13.0.0.tar.bz2
-tar xvfj nextcloud-13.0.0.tar.bz2
+tar xfj nextcloud-13.0.0.tar.bz2
+chown -R www-data:www-data nextcloud
 ```
 
 ## Konfiguration von Apache inklusive HTTPS
@@ -28,6 +29,7 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
 ```apache
 <VirtualHost *:80>
   ServerName XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+
   DocumentRoot /var/www/nextcloud
   ErrorLog ${APACHE_LOG_DIR}/error.log
   CustomLog ${APACHE_LOG_DIR}/access.log combined
@@ -35,7 +37,6 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
   ProxyPass /http-bind/ http://localhost:5280/http-bind/
   ProxyPassReverse /http-bind/ http://localhost:5280/http-bind/
   ProxyPreserveHost On
-  SSLProxyEngine On
 </VirtualHost>
 
 <Directory /var/www/nextcloud/>
@@ -54,6 +55,8 @@ Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
 ```apache
 <VirtualHost *:80>
   ServerName userdata.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+  # Mostly to satisfy certbot
+  ServerAlias www.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX conference.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX pubsub.XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
   DocumentRoot /var/www/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
   CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
@@ -72,14 +75,15 @@ a2enmod headers env dir mime proxy proxy_http
 a2ensite userdata
 ```
 
-HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
+HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren (`SERVERNAME` durchgängig ersetzen):
 
 ```
-certbot run --apache --redirect --uir --hsts --staple-ocsp -d XXX-HIER-DEN-SERVERNAMEN-EINTRAGEN-XXX
+apache2ctl stop
+certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d SERVERNAME -d userdata.SERVERNAME -d conference.SERVERNAME -d www.SERVERNAME -d pubsub.SERVERNAME
 echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root certbot renew --quiet" > /etc/cron.d/auto-renew-letsencrypt
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX /etc/letsencrypt/{archive,live}
-apache2ctl graceful
+apache2ctl start
 ```
 
 ## Nextcloud konfigurieren
