@@ -41,6 +41,8 @@ apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-
 apt install python-certbot-apache ejabberd git python-bcrypt
 ```
 
+* [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
+
 * Download von Nextcloud 13.0.0: (Alternativ [Download der aktuellsten Version von Nextcloud](https://nextcloud.com/install/#instructions-server) und Transfer auf den Raspberry Pi)
 ```
 cd /var/www
