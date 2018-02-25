@@ -4,7 +4,7 @@
 
 # Auch bekannt als: Aufsetzen von Nextcloud+JSXC+ejabberd auf dem Raspberry Pi
 
-(oder einem anderen Rechner mit [Debian](https://www.debian.org) *Stretch*)
+…oder einem anderen Rechner mit [Debian](https://www.debian.org) *Stretch*. Für sonstige Setups gibt es [die allgemeine Installationsanweisung](Home).
 
 ## Erste Schritte
 

@@ -4,7 +4,7 @@
 
 # aka Setup of Nextcloud+JSXC+ejabberd on a Raspberry Pi
 
-(or any other computer running [Debian](https://www.debian.org) *Stretch*)
+…or any other computer running [Debian](https://www.debian.org) *Stretch*. For any other setup, follow [the generic instructions in the wiki](Home).
 
 ## Basic setup
 
