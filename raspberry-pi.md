@@ -1,8 +1,12 @@
-# Aufsetzen von Nextcloud+JSXC+ejabberd auf dem Raspberry Pi
+# Dein eigener autonomer und föderierter Server für Dokumente, Kalender und Kommunikation
+
+[:gb: This article is also available in English](raspberry-pi-en)
+
+# Auch bekannt als: Aufsetzen von Nextcloud+JSXC+ejabberd auf dem Raspberry Pi
 
 (oder einem anderen Rechner mit [Debian](https://www.debian.org) *Stretch*)
 
-## Raspberry Pi daheim nutzen
+## Erste Schritte
 
 * Auf dem Router:
   - Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
@@ -21,7 +25,7 @@
 
 In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den beim DynDNS-Provider registrierten Servernamen ersetzt werden.
 
-## Aufsetzen von Nextcloud 13 mit Webserver und Let's Encrypt
+## Install the software
 
 * Login mit `ssh` aus einem Terminalfenster (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
   Username: "pi"
@@ -97,12 +101,14 @@ a2enmod headers env dir mime proxy proxy_http
 a2ensite userdata
 ```
 
-HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren (`SERVERNAME` durchgängig ersetzen):
+HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
+
+(wenn die zusätzlichen DNS-Einträge nicht gemacht wurden, dann lautet `certbot`-Zeile stattdessen `certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S`)
 
 ```
 S=SERVERNAME
 apache2ctl stop
-certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $SERVERNAME -d userdata.$SERVERNAME -d conference.$SERVERNAME -d www.$SERVERNAME -d pubsub.$SERVERNAME
+certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S -d userdata.$S -d conference.$S -d www.$S -d pubsub.$S
 echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root certbot renew --quiet" > /etc/cron.d/auto-renew-letsencrypt
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX /etc/letsencrypt/{archive,live}
@@ -383,6 +389,7 @@ listen:
     request_handlers:
       "": mod_http_upload
 ```
+Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.
 
 Erzeuge `/etc/xcauth.conf` mit folgendem Inhalt:
 ```tcl
@@ -463,7 +470,7 @@ Jetzt heissen die User `user1@irgendwas.nice.ch`, sowohl für XMPP als auch für
 * XMPP:
   - Conversations (Android; günstig im Store, gratis in F-Droid)
   - ChatSecure (iOS)
-  - [Dino (Linux)](https://github.com/dino/dino/wiki/Distribution-Packages) (experimentell: [MacOS X](https://github.com/dino/dino/issues/195), Windows)
+  - [Dino (Linux)](https://github.com/dino/dino/wiki/Distribution-Packages) (bald MacOS X und Windows)
   - [Monal (iOS, MacOS X)](https://monal.im)
   - [Gajim (Linux, Windows)](https://gajim.org/)
 
@@ -471,6 +478,8 @@ Jetzt heissen die User `user1@irgendwas.nice.ch`, sowohl für XMPP als auch für
 
 
 ## Referenzen
+
+Dieses How-To basiert unter Anderem auf folgenden Informationen:
 
 * Diverse [JSXC](https://www.jsxc.org)-Dokumentation, insbesondere [diesem Wiki](https://github.com/jsxc/xmpp-cloud-auth/wiki/)
 * [*ejabberd*-Konfigurationsinformation](https://netfuture.ch/2017/09/modern-ejabberd-configuration/)
