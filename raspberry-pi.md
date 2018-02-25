@@ -4,30 +4,30 @@
 
 ## Raspberry Pi daheim nutzen
 
-* Router:
+* Auf dem Router:
   - Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
-  - DynDNS-Provider aktivieren und [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns)  
-    Wenn die restlichen DNS-Einträge nicht möglich sind, dann ist trotzdem Text- und Videochat 1:1 möglich;
-    Einschränkungen existieren bei:
+  - Ports 80, 443, 5222 und 5269 vom Router auf den Raspberry Pi weiterleiten
+  - DynDNS-Provider aktivieren (bei dynamischer IP-Adresse)
+  - Wenn möglich zusätzliche [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
+    Auch ohne diese ist Text- und Videochat 1:1 möglich; Einschränkungen existieren bei:
     * Gruppenchats: Sind nur zwischen den lokalen Nutzern möglich; Mitglieder aus der Föderation können nicht teilnehmen.
     * Auf XMPP aufbauende soziale Netzwerkfunktionen wie sie z.B. von
       [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
       zur Verfügung gestellet werden, können nicht
       genutzt werden (die Chatfunktionen von Movim sind davon nicht betroffen).
-  - Ports 80, 443, 5222 und 5269 vom Router auf den Raspberry Pi weiterleiten
-* Raspberry Pi:
+* Auf dem Raspberry Pi (oder einem sonstigen Rechner):
   - [Raspbian](http://raspbian.org/) *Stretch* installieren.
-  - Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden (nachdem die Dateien kopiert wurden)
+  - Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden
 
 In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den beim DynDNS-Provider registrierten Servernamen ersetzt werden.
 
 ## Aufsetzen von Nextcloud 13 mit Webserver und Let's Encrypt
 
-* Login mit `ssh` (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
+* Login mit `ssh` aus einem Terminalfenster (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
   Username: "pi"
   Passwort: "raspberry"
-* Passwort ändern (`passwd`)
-* Die folgenden Tätigkeiten als Superuser, sofern nichts Anderes angegeben: `sudo -s`
+* Passwort ändern (`passwd`), bevor jemand anders die Kontrolle über das Gerät übernimmt
+* Die folgenden Tätigkeiten als Superuser ausführen: `sudo -s`
 
 * Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
