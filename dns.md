@@ -19,4 +19,6 @@ conference.example.org.                   CNAME xmpp.example.org.
 
 If you plan to run everything on the same server, you can set the IP addresses of `xmpp.example.org` to those of `example.org`.
 
+Of course, today, you might want to [enable DNSSEC](https://netfuture.ch/2017/03/dnssec-made-easy-inline-signing-bind/). A good DNS server provider should support this out of the box, but it's not hard to do it if you run your own DNS server.
+
 Next: [Setting up *Apache* with a *Let's Encrypt* certificate](apache)
