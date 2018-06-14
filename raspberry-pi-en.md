@@ -404,7 +404,7 @@ Create `/etc/xcauth.conf` with the following contents (replace `SECURE-API-TOKEN
 #
 # Config files are only supported if ConfigArgParse python module
 # is installed. Install e.g. using "pip install ConfigArgParse".
-# If "external_cloud.py -h" shows the "-c" option, it is installed.
+# If "xcauth.py -h" shows the "-c" option, it is installed.
 
 # Type: ejabberd or prosody
 #

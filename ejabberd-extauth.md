@@ -17,7 +17,7 @@ Create the following file, using the template in `/opt/xmpp-cloud-auth/xcauth.co
 #
 # Config files are only supported if ConfigArgParse python module
 # is installed. Install e.g. using "pip install ConfigArgParse".
-# If "external_cloud.py -h" shows the "-c" option, it is installed.
+# If "xcauth.py -h" shows the "-c" option, it is installed.
 
 # Type: ejabberd or prosody
 #
