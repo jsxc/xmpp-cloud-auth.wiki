@@ -9,6 +9,10 @@ Create the following file, using the template in `/opt/xmpp-cloud-auth/xcauth.co
 
 ## `/etc/xcauth.conf`
 
+Please base your configuration file on `xcauth.conf` provided in
+the root directory of your current download/repository.
+That one contains more options and up-to-date explanations.
+
 ```sh
 # Example xcauth.py configuration file
 #
