@@ -38,7 +38,7 @@ url=https://example.org/index.php/apps/ojsxc/ajax/externalApi.php
 secret=CHANGEME
 
 # Log: Log directory
-# In this directory, extauth.{log,err} will be created
+# In this directory, xcauth.{log,err} will be created
 #
 #log=/var/log/ejabberd
 log=/var/log/prosody
