@@ -55,7 +55,8 @@ chown -R www-data:www-data nextcloud
 
 ## Konfiguration von Apache inklusive HTTPS
 
-Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren:
+Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren
+(angepasst aus der [Nextcloud-Admin-Doku](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#apache-web-server-configuration)):
 ```apache
 <VirtualHost *:80>
   ServerName SERVERNAME
