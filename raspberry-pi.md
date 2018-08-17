@@ -88,7 +88,8 @@ Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
   ServerName userdata.SERVERNAME
   # Mostly to satisfy certbot
   ServerAlias www.SERVERNAME conference.SERVERNAME pubsub.SERVERNAME
-  DocumentRoot /var/www/userdata
+  # This DocumentRoot is irrelevant, but match ejabberd.conf anyway
+  DocumentRoot /var/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
   CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
   ProxyPass / http://localhost:5288/
