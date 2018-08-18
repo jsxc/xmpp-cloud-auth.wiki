@@ -1,5 +1,5 @@
 # Setting up DNS entries
-Make sure the following entries are added to your DNS. Please note the terminal dots after `example.org.`.
+Make sure the following entries are added to your DNS, such that the clients and the other servers may find your XMPP server. Please note the terminal dots after `example.org.`.
 
 ```DNS Zone
 example.org.                              A    192.0.2.2
