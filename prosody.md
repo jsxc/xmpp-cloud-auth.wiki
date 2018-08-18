@@ -147,7 +147,7 @@ s2s_secure_auth = true
 -- for information about using the hashed backend.
 
 authentication = "external"
-external_auth_command = "/opt/xmpp-cloud-auth/xcauth.py"
+external_auth_command = "@localhost:23663"
 
 -- Select the storage backend to use. By default Prosody uses flat files
 -- in its configured data directory, but it also supports more backends
@@ -290,7 +290,7 @@ If you installed the above file, then you can ignore this.
  
 -authentication = "internal_plain"
 +authentication = "external"
-+external_auth_command = "/opt/xmpp-cloud-auth/xcauth.py"
++external_auth_command = "@localhost:23663"
  
  -- Select the storage backend to use. By default Prosody uses flat files
  -- in its configured data directory, but it also supports more backends

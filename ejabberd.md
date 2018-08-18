@@ -300,7 +300,7 @@ s2s_protocol_options:
 ## auth_method: external
 ## extauth_program: "/path/to/authentication/script"
 auth_method: external
-extauth_program: "/opt/xmpp-cloud-auth/xcauth.sh"
+extauth_program: "/usr/bin/socket localhost 23662"
 use_auth_cache: false
 
 ##
@@ -857,7 +857,7 @@ If you installed the above file, you can ignore this.
  ## auth_method: external
  ## extauth_program: "/path/to/authentication/script"
 +auth_method: external
-+extauth_program: "/opt/xmpp-cloud-auth/xcauth.sh"
++extauth_program: "/usr/bin/socket localhost 23662"
 +use_auth_cache: false
  
  ##

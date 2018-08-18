@@ -183,7 +183,7 @@ trusted_proxies:
   - "localhost"
   - "::FFFF:127.0.0.1" # This is the one which works here, but others might catch in other environments
 auth_method: external
-extauth_program: "/opt/xmpp-cloud-auth/xcauth.py"
+extauth_program: "/usr/bin/socket localhost 23662"
 auth_use_cache: false
 
 shaper:
