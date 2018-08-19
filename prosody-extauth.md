@@ -3,14 +3,13 @@
 *Prosody* already works, but does not yet know about the *Nextcloud* users (or any users, for that matter). It is time to change this.
 Run the commands on the XMPP server, if you have two machines.
 
-Create the following file, using the template in `/opt/xmpp-cloud-auth/xcauth.conf`. Please verify that
+Update `/etc/xcauth.conf`, verifying that:
 - the `url` variable has the same value as the "API URL" field in the *Nextcloud* JSXC admin page you kept open in the [previous step](nextcloud)
 - the `secret` variable uses the value from "Secure API token" ibidem
 
 ## `/etc/xcauth.conf`
 
-Please base your configuration file on `xcauth.conf` provided in
-the root directory of your current download/repository.
++Please base your configuration file on `/etc/xcauth.conf` from your installation.
 That one contains more options and up-to-date explanations.
 
 ```sh
@@ -54,8 +53,8 @@ log=/var/log/prosody
 
 :warning: Anyone knowing the API token can authenticate as any user to the XMPP server. So please make sure it does not fall into the wrong hands. This also means that any file with it should be protected from prying eyes:
 ```sh
-chown prosody:prosody /etc/xcauth.conf
-chmod 600 /etc/xcauth.conf
+chown xcauth:xcauth /etc/xcauth.conf
+chmod 640 /etc/xcauth.conf
 ```
 
 ## Log out and back in
