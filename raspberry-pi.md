@@ -38,9 +38,11 @@ In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den bei
 * Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
+echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
+wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
-apt install python-certbot-apache ejabberd git python-bcrypt
+apt install python-certbot-apache ejabberd xcauth
 ```
 
 * [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
@@ -397,7 +399,7 @@ listen:
 ```
 Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.
 
-Erzeuge `/etc/xcauth.conf` mit folgendem Inhalt:
+Passe `/etc/xcauth.conf` auf folgenden Inhalt an:
 ```tcl
 # Example xcauth.py configuration file
 #
@@ -439,10 +441,6 @@ Und führe folgende Kommandi aus:
 ```
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
-cd /opt
-git clone https://github.com/jsxc/xmpp-cloud-auth
-cd xmpp-cloud-auth
-./install.sh
 chown xcauth:xcauth /etc/xcauth.conf
 chmod 640 /etc/xcauth.conf
 service ejabberd restart

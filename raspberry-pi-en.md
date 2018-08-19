@@ -36,9 +36,11 @@ In the following code snippets, a capital `SERVERNAME` should be replaced with t
 * Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
 ```
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
+echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
+wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
-apt install python-certbot-apache ejabberd git python-bcrypt
+apt install python-certbot-apache ejabberd xcauth
 ```
 
 * Enable [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
@@ -399,7 +401,7 @@ listen:
 ```
 At a later time, you might want to adapt `loglevel` (less output with 3) and `acl`→`admin`→`users` (list of users that can send administrative commands) above.
 
-Create `/etc/xcauth.conf` with the following contents (replace `SECURE-API-TOKEN` with the secure API token shown in the Nextcloud JSXC admin settings):
+Modify `/etc/xcauth.conf` for the following contents (replace `SECURE-API-TOKEN` with the secure API token shown in the Nextcloud JSXC admin settings):
 ```tcl
 # Example xcauth.py configuration file
 #
@@ -441,10 +443,6 @@ Execute the following commands:
 ```
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
-cd /opt
-git clone https://github.com/jsxc/xmpp-cloud-auth
-cd xmpp-cloud-auth
-./install.sh
 chown xcauth:xcauth /etc/xcauth.conf
 chmod 640 /etc/xcauth.conf
 service ejabberd restart
