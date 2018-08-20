@@ -8,15 +8,15 @@ and follow the [instructions for the `occ db:convert-type` command](https://docs
 
 ## On the *Nextcloud* host
 
+Download the [latest Nextcloud version](https://nextcloud.com/install/#instructions-server) and unpack it into `/var/www/nextcloud`).
+
 ```sh
 sudo -s
-echo "deb [arch=amd64] https://repo.morph027.de/nextcloud jessie main" > /etc/apt/sources.list.d/morph027-nextcloud.list
-wget -q -O - https://repo.morph027.de/gpg.key | apt-key add -
 echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/js
 xc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
-apt install nextcloud-files letsencrypt python-letsencrypt-apache apache2 libapache2-mod-php php-gd php-json php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip php-sqlite3
+apt install letsencrypt python-letsencrypt-apache apache2 libapache2-mod-php php-gd php-json php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip php-sqlite3
 ```
 
 ## On the XMPP server: For *Prosody* installations
