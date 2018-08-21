@@ -15,6 +15,7 @@ _xmpp-server._tcp.pubsub.example.org.     SRV  10 1 5269 xmpp.example.org.
 userdata.example.org.                     CNAME xmpp.example.org.
 pubsub.example.org.                       CNAME xmpp.example.org.
 conference.example.org.                   CNAME xmpp.example.org.
+proxy.example.org.                        CNAME xmpp.example.org.
 ```
 
 If you plan to run everything on the same server, you can set the IP addresses of `xmpp.example.org` to those of `example.org`.

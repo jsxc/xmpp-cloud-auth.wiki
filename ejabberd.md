@@ -12,7 +12,7 @@ chown ejabberd:ejabberd ejabberd.pem
 chmod 640 ejabberd.pem
 ```
 
-To make sure this is also executed on every *Let's Encrypt* certificate update, `service prosody reload` in the 
+To make sure this is also executed on every *Let's Encrypt* certificate update, `service prosody reload` in the
 [Let's Encrypt cron job](apache#usrlocalsbinauto-renew-letsencrypt) should be replaced by the code above,
 followed by `service ejabberd reload`.
 
@@ -170,6 +170,27 @@ listen:
     shaper: c2s_shaper
     access: c2s
   -
+    port: 5223
+    ip: "::"
+    module: ejabberd_c2s
+    tls: true
+    protocol_options: 'TLSOPTS'
+    dhfile: 'DHFILE'
+    ciphers: 'CIPHERS'
+    ##
+    ## To enforce TLS encryption for client connections,
+    ## use this instead of the "starttls" option:
+    ##
+    ## starttls_required: true
+    ##
+    ## Stream compression
+    ##
+    ## zlib: true
+    ##
+    max_stanza_size: 65536
+    shaper: c2s_shaper
+    access: c2s
+  -
     port: 5269
     inet6: true
     module: ejabberd_s2s_in
@@ -213,7 +234,7 @@ listen:
     http_bind: true
     ## register: true
     captcha: false
-  - 
+  -
     port: 5281
     inet6: true
     tls: true
@@ -437,6 +458,11 @@ shaper:
   ##
   fast: 50000
 
+  ##
+  ## The "proxy" shaper limits traffic speed to 1 MB/s
+  ##
+  proxy: 1000000
+
 ##
 ## This option specifies the maximum number of elements in the queue
 ## of the FSM. Refer to the documentation for details.
@@ -494,6 +520,15 @@ acl:
   ##   server:
   ##     - "xmpp.zombie.org"
   ##     - "xmpp.spam.com"
+
+  ## Proxy stuff
+  proxy65_access:
+    local: allow
+    all: deny
+  proxy65_shaper:
+    admin: none
+    proxy_users: proxyrate
+
 
 ##
 ## Define specific ACLs in a virtual host.
@@ -619,6 +654,7 @@ modules:
   ## mod_admin_extra: {}
   mod_announce: # recommends mod_adhoc
     access: announce
+  mod_avatar: {}
   mod_blocking: {} # requires mod_privacy
   mod_caps: {}
   mod_carboncopy: {}
@@ -626,7 +662,12 @@ modules:
     drop_chat_states: true
     queue_presence: false
   mod_configure: {} # requires mod_adhoc
-  mod_disco: {}
+  mod_disco:
+    server_info:
+    -
+      modules: all
+      name: "abuse-address"
+      urls: ["mailto:abuse@example.org"]
   ## mod_echo: {}
   mod_irc: {}
   mod_http_bind: {}
@@ -649,7 +690,17 @@ modules:
   ##   interval: 60
   mod_privacy: {}
   mod_private: {}
-  ## mod_proxy65: {}
+  # Allow direct file transfer (obsoleted by HTTP upload, but required by the XMPP Compliance Suite)
+  # Needs restart, not just reload when changing ip/port
+  mod_proxy65:
+    host: "proxy.@HOST@"
+    name: "File Transfer Proxy"
+    ip: "::"
+    port: 7777
+    max_connections: 10
+    auth_type: plain
+    access: local
+    shaper: proxy65_shaper
   mod_pubsub:
     access_createnode: pubsub_createnode
     ## reduces resource comsumption, but XEP incompliant
@@ -700,7 +751,9 @@ modules:
     ## access_from: deny
 
     access: register
-  mod_roster: {}
+  mod_roster:
+    versioning: true
+    store_current_id: true
   mod_shared_roster: {}
   mod_stats: {}
   mod_time: {}
@@ -731,7 +784,7 @@ allow_contrib_modules: true
 ```
 
 ### Diff
-Here is the set of changes I applied to the default configuration file. 
+Here is the set of changes I applied to the default configuration file.
 If you installed the above file, you can ignore this.
 ```diff
 --- a/etc/ejabberd/ejabberd.yml	2017-06-21 13:00:59.253476222 +0200
