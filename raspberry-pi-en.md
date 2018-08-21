@@ -12,7 +12,7 @@
 
 * On your Router:
   - Assign the Raspberry Pi an (internal) fixed IP address
-  - Forward ports 80, 443, 5222, and 5269 on the router to the Raspberry Pi
+  - Forward ports 80, 443, 5222, 5223, 5269, and 7777 on the router to the Raspberry Pi
   - Activate DynDNS with a Provider (assuming you have a dynamic IP address only)
   - If possible, add the following [DNS entries](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
     Even without them, 1:1 text and video chat works, but you will experience the following restrictions:
@@ -155,6 +155,8 @@ Share files or directories between the users `user1@joseph.nice.ch` und `user2@j
 
 ## Set up your own XMPP server on the Raspberry Pi under your own Domain
 
+This setup will result in a server which achieves 100% compatibility in the [Conversations Compliance Chart](https://compliance.conversations.im/).
+
 Replace the contents of `/etc/ejabberd/ejabberd.yml` with the following:
 ```yaml
 define_macro:
@@ -193,17 +195,25 @@ auth_use_cache: false
 shaper:
   normal: 1000
   fast: 50000
+  proxy: 1000000
 max_fsm_queue: 1000
 acl:
   admin:
     user:
-#      - "admin1@example.ch"
-#      - "admin2@example.ch"
+#      - "admin1@SERVERNAME"
+#      - "admin2@SERVERNAME"
   local:
     user_regexp: ""
   loopback:
     ip:
       - "127.0.0.0/8"
+  proxy65_access:
+    local: allow
+    all: deny
+  proxy65_shaper:
+    admin: none
+    proxy_users: proxyrate
+
 shaper_rules:
   ## Maximum number of simultaneous sessions allowed for a single user:
   max_user_sessions: 10
@@ -295,7 +305,13 @@ modules: # See manual
   # Server configuration with Ad-Hoc commands
   mod_configure: {} # requires mod_adhoc
   # Service discovery, e.g. for MUC, Pub/Sub, HTTP Upload (XEP-0030)
-  mod_disco: {}
+  # (and, announcing an abuse contact)
+  mod_disco:
+    server_info:
+    -
+      modules: all
+      name: "abuse-address"
+      urls: ["mailto:abuse@SERVERNAME"]
   # (XMPP over) BOSH: HTTP tunneling for web clients such as JSXC (XEP-0124, XEP-0206)
   mod_bosh: {}
   # Last activity (XEP-0012)
@@ -317,10 +333,23 @@ modules: # See manual
   mod_privacy: {}
   # Private XML storage (XEP-0049)
   mod_private: {}
+  # Allow direct file transfer (obsoleted by HTTP upload, but required by the XMPP Compliance Suite)
+  # Needs restart, not just reload when changing ip/port
+  mod_proxy65:
+    host: "proxy.@HOST@"
+    name: "File Transfer Proxy"
+    ip: "::"
+    port: 7777
+    max_connections: 10
+    auth_type: plain
+    access: local
+    shaper: proxy65_shaper
   # Allows clients to request push notifications
   mod_push: {} # Requires ejabberd >= 17.08
-  # The roster. You want this.
-  mod_roster: {}
+  # The roster. You want this. With versioning.
+  mod_roster:
+    versioning: true
+    store_current_id: true
   # If you want to pre-configure rosters for workgroups
   mod_shared_roster: {}
   # Allow users to create a vcard, visible to authorized peers (XEP-0054)
@@ -328,6 +357,8 @@ modules: # See manual
     search: false # Privacy
   # vcard-based Avatars (XEP-0153)
   mod_vcard_xupdate: {}
+  # Return version information
+  mod_version: {}
   # Stream management (XEP-0198): Continuity after network interruptions
   mod_stream_mgmt: {}
   # Ask for a dialback, if the certificate does not match (XEP-0220)
@@ -375,6 +406,17 @@ listen:
     ip: "::"
     module: ejabberd_c2s
     starttls_required: true
+    protocol_options: 'TLSOPTS'
+    dhfile: 'DHFILE'
+    ciphers: 'CIPHERS'
+    max_stanza_size: 65536
+    shaper: c2s_shaper
+    access: c2s
+  -
+    port: 5223
+    ip: "::"
+    module: ejabberd_c2s
+    tls: true
     protocol_options: 'TLSOPTS'
     dhfile: 'DHFILE'
     ciphers: 'CIPHERS'
