@@ -39,9 +39,10 @@ echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources
 echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
-apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-mcrypt php-imagick php-xml php-zip
+apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-imagick php-xml php-zip
 apt install python-certbot-apache ejabberd xcauth
-```
+```  
+:warning: If you have trouble with the PHP modules, [check the Nextcloud installation instructions](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
 * Enable [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
 
