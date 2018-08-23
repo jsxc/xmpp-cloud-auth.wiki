@@ -489,6 +489,7 @@ log=/var/log/xcauth
 Execute the following commands:
 
 ```
+service xcauth restart
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 chown xcauth:xcauth /etc/xcauth.conf
