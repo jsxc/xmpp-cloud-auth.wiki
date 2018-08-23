@@ -144,13 +144,15 @@ Dazu am besten zwei verschiedene Rechner verwenden (notwendig zum Test von Video
 
 ## :eyes: Ausprobieren: Föderierten Chat
 
-Zwischen zwei Nextcloud/JSXC-Instanzen chatten (Text und/oder Videochat). Z.B. zwischen `user1@joseph.jsxc.ch` und `user2@jasmine.jsxc.ch` (:warning: JSXC-Domains!)
+Zwischen zwei Nextcloud/JSXC-Instanzen chatten (Text und/oder Videochat). Z.B. zwischen `user1@SERVERNAME.jsxc.ch` und `user2@ANDERER-SERVERNAME.jsxc.ch` (:warning: JSXC-Domains für Nutzer, die den Managed Server benutzen!)
 
 ## :eyes: Ausprobieren: Föderiertes File Sharing
 
-Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `user1@joseph.nice.ch` und `user2@jasmine.nice.ch` (:warning: NICE-Domains!)
+:pushpin: *Die Anweisungen in diesem Kapitel können übersprungen werden, wenn kein anderer User mit Nextcloud+JSXC+XMPP verfügbar ist. Lesen des Kapitels reicht, um die Motivation für das nächste Kapitel zu kennen.*
 
-:cry: Kein einheitlicher Domainname, da Server unter unterschiedlichem Management; Chatverkehr geht über "fremden" Server
+Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `user1@SERVERNAME` und `user2@ANDERER-SERVERNAME`
+
+:cry: Kein einheitlicher Domainname, da Server unter unterschiedlichem Management; Chatverkehr geht über "fremden" Server (welcher auf `jsxc.ch` endet)
 
 ## Eigenen XMPP-Server auf dem Raspberry Pi unter der eigenen Domain aufsetzen
 
@@ -199,6 +201,7 @@ max_fsm_queue: 1000
 acl:
   admin:
     user:
+# Replace with the server admins you want
 #      - "admin1@SERVERNAME"
 #      - "admin2@SERVERNAME"
   local:

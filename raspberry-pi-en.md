@@ -144,15 +144,17 @@ Log in as two of the users and send messages or start a video chat. For this, we
 * At home, talk to someone who already has an XMPP account somewhere else.
 * If your friends are not yet into XMPP, create a free account on a public XMPP server such as [Movim](https://movim.eu/#get_it) or [Chinwag](https://chinwag.im/)
 
-Chat between these Nextcloud/JSXC instances (text or video). Z.B. zwischen `user1@joseph.jsxc.ch` und `user2@jasmine.jsxc.ch` (:warning: For users on the managed server, the domain ends in `jsxc.ch`!)
+Chat between these Nextcloud/JSXC instances (text or video). Z.B. zwischen `user1@SERVERNAME.jsxc.ch` und `user2@SOME-OTHER-SERVERNAME.jsxc.ch` (:warning: For users on the managed server, the domain ends in `jsxc.ch`!)
 
 ## :eyes: Milestone 2b: Federated file sharing
 
+:pushpin: *The commands in this section can be skipped, if you do not know a user which has another Nextcloud+JSXC+XMPP server. Then, just read it to know the motivation for the following steps.*
+
 Of course, Nextcloud also allows you to share files between the instances as part of their file sharing function.
 
-Share files or directories between the users `user1@joseph.nice.ch` und `user2@jasmine.nice.ch` (:warning: NICE-Domains!)
+Share files or directories between the users `user1@SERVERNAME` und `user2@SOME-OTHER-SERVERNAME`
 
-:cry: Disadvantage: The domain name differs between applications, as the servers providing the services (files or chat) are under different management. This is, because the *managed server* is operated somewhere else.
+:cry: Disadvantage: The domain name differs between applications, as the servers providing the services (files or chat) are under different management. This is, because the *managed server* is operated somewhere else (and provides domains ending in `jsxc.ch`).
 
 ## Set up your own XMPP server on the Raspberry Pi under your own Domain
 
@@ -201,6 +203,7 @@ max_fsm_queue: 1000
 acl:
   admin:
     user:
+# Replace with the server admins you want
 #      - "admin1@SERVERNAME"
 #      - "admin2@SERVERNAME"
   local:
