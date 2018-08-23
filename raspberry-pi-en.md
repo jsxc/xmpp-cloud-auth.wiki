@@ -110,6 +110,7 @@ Finalize the configuration:
 mkdir --mode=660 /var/www/userdata
 chown ejabberd:ejabberd /var/www/userdata
 a2enmod headers env dir mime proxy proxy_http
+mkdir /var/userdata
 a2ensite userdata
 ```
 
