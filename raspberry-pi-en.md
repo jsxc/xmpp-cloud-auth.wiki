@@ -88,7 +88,7 @@ Create a new file `/etc/apache2/sites-available/userdata.conf` with these conten
 <VirtualHost *:80>
   ServerName userdata.SERVERNAME
   # Mostly to satisfy certbot
-  ServerAlias www.SERVERNAME conference.SERVERNAME pubsub.SERVERNAME
+  ServerAlias conference.SERVERNAME pubsub.SERVERNAME
   # This DocumentRoot is irrelevant, but match ejabberd.conf anyway
   DocumentRoot /var/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
@@ -115,7 +115,7 @@ Activate HTTPS encryption (and automatic certificate renewal):
 ```
 S=SERVERNAME
 apache2ctl stop
-certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S -d userdata.$S -d conference.$S -d www.$S -d pubsub.$S
+certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S -d userdata.$S -d conference.$S -d pubsub.$S
 echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root certbot renew --quiet" > /etc/cron.d/auto-renew-letsencrypt
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX,o-rwx /etc/letsencrypt/{archive,live}
