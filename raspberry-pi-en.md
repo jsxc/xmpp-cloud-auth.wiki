@@ -35,7 +35,10 @@ In the following code snippets, a capital `SERVERNAME` should be replaced with t
 
 * Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
 ```
+apt update && apt upgrade
+apt install dirmngr
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8B48AD6246925553
 echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
@@ -44,15 +47,17 @@ apt install python-certbot-apache ejabberd xcauth
 ```  
 :warning: If you have trouble with the PHP modules, [check the Nextcloud installation instructions](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
-* Enable [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
+* Install [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
 
-* Download von Nextcloud 13.0.0: (Alternatively [download the latest version of Nextcloud](https://nextcloud.com/install/#instructions-server) and transfer it to the Raspberry Pi)
+* Download the latest version of Nextcloud:
 ```
 cd /var/www
-wget https://download.nextcloud.com/server/releases/nextcloud-13.0.0.tar.bz2
-tar xfj nextcloud-13.0.0.tar.bz2
+wget https://download.nextcloud.com/server/releases/latest.tar.bz2
+tar xfj latest.tar.bz2
 chown -R www-data:www-data nextcloud
+rm latest.tar.bz2
 ```
+*See also the [offical Nextcloud install instructions](https://nextcloud.com/install/#instructions-server).*
 
 ## Configuration of Apache including HTTPS
 
