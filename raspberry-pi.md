@@ -29,15 +29,19 @@ In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den bei
 
 ## Installieren der Software
 
+* Wenn du `ssh` noch nicht aktiviert hast, dann [nutze bitte `raspi-config` um es zu aktivieren](https://www.raspberrypi.org/documentation/remote-access/ssh/)
 * Login mit `ssh` aus einem Terminalfenster (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
   Username: "pi"
   Passwort: "raspberry"
-* Passwort ändern (`passwd`), bevor jemand anders die Kontrolle über das Gerät übernimmt
+* Solltest du es noch nicht gemacht haben ändere dein Passwort (`passwd`), bevor jemand anders die Kontrolle über das Gerät übernimmt
 * Die folgenden Tätigkeiten als Superuser ausführen: `sudo -s`
 
 * Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
+apt update && apt upgrade
+apt install dirmngr
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8B48AD6246925553
 echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
@@ -46,14 +50,15 @@ apt install python-certbot-apache ejabberd xcauth
 ```
 :warning: Bei Problemen mit den PHP-Modulen [hilft die Nextcloud-Installationsanleitung weiter](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
-* [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `dpkg-reconfigure unattended-upgrades`
+* [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
 
-* Download von Nextcloud 13.0.0: (Alternativ [Download der aktuellsten Version von Nextcloud](https://nextcloud.com/install/#instructions-server) und Transfer auf den Raspberry Pi)
+* Download von Nextcloud:
 ```
 cd /var/www
-wget https://download.nextcloud.com/server/releases/nextcloud-13.0.0.tar.bz2
-tar xfj nextcloud-13.0.0.tar.bz2
+wget https://download.nextcloud.com/server/releases/latest.tar.bz2
+tar xfj latest.tar.bz2
 chown -R www-data:www-data nextcloud
+rm latest.tar.bz2
 ```
 
 ## Konfiguration von Apache inklusive HTTPS
@@ -92,7 +97,7 @@ Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
   # Mostly to satisfy certbot
   ServerAlias conference.SERVERNAME pubsub.SERVERNAME
   # This DocumentRoot is irrelevant, but match ejabberd.conf anyway
-  DocumentRoot /var/userdata
+  DocumentRoot /var/www/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
   CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
   ProxyPass / http://localhost:5288/
@@ -118,7 +123,6 @@ HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
 S=SERVERNAME
 apache2ctl stop
 certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S -d userdata.$S -d conference.$S -d pubsub.$S
-echo $(($RANDOM % 60)) $((RANDOM % 6)) "* * * root certbot renew --quiet" > /etc/cron.d/auto-renew-letsencrypt
 chgrp -R ssl-cert /etc/letsencrypt/{archive,live}
 chmod -R g+rX /etc/letsencrypt/{archive,live}
 apache2ctl start
@@ -392,7 +396,7 @@ modules: # See manual
   # File transfer via HTTP Upload
   mod_http_upload:
     host: "userdata.@HOST@"
-    docroot: "/var/userdata/" # Or wherever you would like to have them stored
+    docroot: "/var/www/userdata/" # Or wherever you would like to have them stored
     put_url: "https://userdata.@HOST@/ud"
     custom_headers:
       "Access-Control-Allow-Origin": "*"
@@ -485,6 +489,7 @@ log=/var/log/xcauth
 Und führe folgende Kommandi aus:
 
 ```
+service xcauth restart
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 chown xcauth:xcauth /etc/xcauth.conf
@@ -493,7 +498,7 @@ service ejabberd restart
 ```
 
 Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
-* XMPP-Domain: Endung von `jsxc.ch` auf `nice.ch` ändern
+* XMPP-Domain: Trage hier dein DynDNS Namen (SERVERNAME) ein
 * BOSH-URL: Auf `https://SERVERNAMEN/http-bind/` ändern
 * External Services: Löschen, dafür `userdata.SERVERNAME`
 Der Rest ist von der Nutzung mit dem Managed Server schon richtig gesetzt.
@@ -503,7 +508,7 @@ Der Rest ist von der Nutzung mit dem Managed Server schon richtig gesetzt.
 
 ## :eyes: Ausprobieren: Chat mit der eigenen Domain
 
-Jetzt heissen die User `user1@irgendwas.nice.ch`, sowohl für XMPP als auch für Nextcloud. Jetzt fehlen nur noch die Mailadressen…
+Jetzt heissen die User `user1@SERVERNAME`, sowohl für XMPP als auch für Nextcloud. Jetzt fehlen nur noch die Mailadressen…
 
 ## Anwendungen
 
