@@ -31,7 +31,7 @@ In the following code snippets, a capital `SERVERNAME` should be replaced with t
 * Log in to the Raspberry Pi using `ssh` from a Terminal window (on Windows, use [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
   User name: "pi"
   Passwort: "raspberry"
-* Change the password using the `passwd` command, before anyone else takes control of your device
+* If not already done, change the password using the `passwd` command, before anyone else takes control of your device
 * All the following commands will be executed as the superuser: `sudo -s`
 
 * Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
@@ -96,7 +96,7 @@ Create a new file `/etc/apache2/sites-available/userdata.conf` with these conten
   # Mostly to satisfy certbot
   ServerAlias conference.SERVERNAME pubsub.SERVERNAME
   # This DocumentRoot is irrelevant, but match ejabberd.conf anyway
-  DocumentRoot /var/userdata
+  DocumentRoot /var/www/userdata
   ErrorLog ${APACHE_LOG_DIR}/userdata_error.log
   CustomLog ${APACHE_LOG_DIR}/userdata_access.log combined
   ProxyPass / http://localhost:5288/
@@ -111,7 +111,6 @@ Finalize the configuration:
 mkdir --mode=660 /var/www/userdata
 chown ejabberd:ejabberd /var/www/userdata
 a2enmod headers env dir mime proxy proxy_http
-mkdir /var/userdata
 a2ensite userdata
 ```
 
@@ -400,7 +399,7 @@ modules: # See manual
   # File transfer via HTTP Upload
   mod_http_upload:
     host: "userdata.@HOST@"
-    docroot: "/var/userdata/" # Or wherever you would like to have them stored
+    docroot: "/var/www/userdata/" # Or wherever you would like to have them stored
     put_url: "https://userdata.@HOST@/ud"
     custom_headers:
       "Access-Control-Allow-Origin": "*"
