@@ -495,6 +495,11 @@ Execute the following commands:
 service xcauth restart
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
+```
+
+*If the `openssl dhparam` command takes too long for your taste, you can stop it with `^C` and copy the contents of [a pre-generated `dhparams.pem`](./example-dhparams) into `/etc/ejabberd/dhaparams.pem`.*
+
+```
 chown xcauth:xcauth /etc/xcauth.conf
 chmod 640 /etc/xcauth.conf
 service ejabberd restart
