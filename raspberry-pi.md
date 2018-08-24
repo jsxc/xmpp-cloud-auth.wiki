@@ -130,15 +130,17 @@ apache2ctl start
 
 ## Nextcloud konfigurieren
 
-Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (*JavaScript XMPP Client* in *social*) installieren.
+* Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (*JavaScript XMPP Client* in *social*) installieren.
 
-Zwei Benutzer anlegen.
+* (Mindestens) zwei Benutzer anlegen.
+
+* Beide Benutzer in eine Gruppe geben (z.B. 'Vorreiter').
 
 ## :eyes: Ausprobieren: Internen Chat
 
 Zwei User anmelden und Nachrichten schicken bzw. Videochat starten.
 
-Dazu am besten zwei verschiedene Rechner verwenden (notwendig zum Test von Videochat). Textnachrichten können auch ausgetauscht werden zwischen zwei unterschiedlichen Browsern (z.B. Firefox und Chrome).
+Dazu am besten zwei verschiedene Rechner verwenden (später notwendig zum Test von Videochat). Textnachrichten können auch ausgetauscht werden zwischen zwei unterschiedlichen Browsern (z.B. Firefox und Chrome oder zwischen verschiedenen Containern im selben Browser).
 
 :cry: Geschlossenes System: Nur innerhalb von Nextcloud, funktioniert nicht zwischen verschiedenen Servern (Instanzen).
 

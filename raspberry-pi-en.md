@@ -129,13 +129,15 @@ apache2ctl start
 
 ## Configure Nextcloud
 
-Point your Webbrowser to the host name and configure Nextcloud (keep `sqlite` as the database for now; if you want, you can [change it later, if the need arises](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)). Install the `JSXC` App (*JavaScript XMPP Client* in *social*).
+* Point your Webbrowser to the host name and configure Nextcloud (keep `sqlite` as the database for now; if you want, you can [change it later, if the need arises](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)). Install the `JSXC` App (*JavaScript XMPP Client* in *social*).
 
-Create (at least) two users for the following experiments.
+* Create (at least) two users for the following experiments.
+
+* Put these users into one group for additional comfort later. If you have no idea how to name your group, call it 'Pioneers'.
 
 ## :eyes: Milestone 1: Try the internal chat
 
-Log in as two of the users and send messages or start a video chat. For this, we recommend two separate machines. Two machines are required for video chat, but if you use a different browser (e.g., Firefox and Chrome) for each of the users, sending text messages does not require a second machine.
+Log in as two of the users and send messages. For this, we recommend two separate machines. Two machines are required for video chat (which we will see later), but if you use a different browser (e.g., Firefox and Chrome) or different containers within the same browser for each of the users, sending text messages does not require a second machine.
 
 :cry: Disadvantage: This is a closed system and only works inside Nextcloud, not between different servers and only from the browser.
 
