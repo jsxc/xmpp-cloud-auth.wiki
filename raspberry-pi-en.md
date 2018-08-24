@@ -27,6 +27,7 @@ In the following code snippets, a capital `SERVERNAME` should be replaced with t
 
 ## Install the software
 
+* If your Raspberry Pi has not yet enabled `ssh` access, [follow these steps to enable `ssh`](https://www.raspberrypi.org/documentation/remote-access/ssh/)
 * Log in to the Raspberry Pi using `ssh` from a Terminal window (on Windows, use [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
   User name: "pi"
   Passwort: "raspberry"
