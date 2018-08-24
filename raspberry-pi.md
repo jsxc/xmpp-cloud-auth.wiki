@@ -496,7 +496,7 @@ adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 ```
 
-*Wem das `openssl dhparam`-Kommand zu lange dauert, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./example-dhparams) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
+*Wem das `openssl dhparam`-Kommand zu lange dauert, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./etc-ejabberd-dhparams-pem) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
 
 ```
 chown xcauth:xcauth /etc/xcauth.conf
