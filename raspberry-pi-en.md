@@ -184,6 +184,8 @@ In your Browser, as an administrator of your Nextcloud, navigate to *Nextcloudâ†
 Execute the following commands:
 
 ```
+chown -R xcauth:xcauth /etc/xcauth.conf /var/{lib,log}/xcauth
+chmod 640 /etc/xcauth.conf
 xcrestart
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
@@ -194,8 +196,6 @@ openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 And then continue here:
 
 ```
-chown xcauth:xcauth /etc/xcauth.conf
-chmod 640 /etc/xcauth.conf
 service ejabberd restart
 ```
 
