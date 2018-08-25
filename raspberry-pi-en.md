@@ -200,10 +200,15 @@ service ejabberd restart
 ```
 
 Now change the Nextcloud JSXC settings as follows.
+
+:warning: Ignore "BOSH server unreachable" errors until you have changed **both** *XMPP Domain* or *BOSH URL*.
+
+* Server type: Set to "External" (if it isn't already)
 * XMPP Domain: Change to your DynDNS name
 * BOSH URL: Change to `https://SERVERNAME/http-bind/`
 * External Services: Delete all, then add `userdata.SERVERNAME`
 Everything else is already set correctly by the *managed server* settings.
+* **:bangbang:Save settings:bangbang:** (at the very bottom of the page)
 
 :cry: For video chat, you need a STUN or better a TURN server, to facilitate setting up a connection between clients behind [NAT](https://en.wikipedia.org/wiki/Network_address_translation). This is not easily possible from a machine itself behind NAT or using a dynamic IP address. Therefore, we retain `turn.jsxc.ch`.
 

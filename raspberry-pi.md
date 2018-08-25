@@ -198,10 +198,15 @@ service ejabberd restart
 ```
 
 Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
+
+:warning: Ignoriere "BOSH server unreachable"-Fehler bis du **sowohl** *XMPP Domain* **als auch** *BOSH URL* angepasst hast.
+
+* Sever type: "Externer Server" (wenn nicht schon so eingestellt)
 * XMPP-Domain: Trage hier dein DynDNS Namen (SERVERNAME) ein
 * BOSH-URL: Auf `https://SERVERNAMEN/http-bind/` ändern
 * External Services: Löschen, dafür `userdata.SERVERNAME`
 Der Rest ist von der Nutzung mit dem Managed Server schon richtig gesetzt.
+* **:bangbang:Einstellungen speichern:bangbang:** (ganz unten)
 
 :cry: Für Videochat ist ein STUN-, besser TURN-Server notwendig, der zwischen Nutzern hinter NAT vermittelt. Der lässt sich aber nicht einfach hinter einer dynamischen IP-Adresse aufsetzen. Deshalb bleibt der auf `turn.jsxc.ch` gesetzt.
 
