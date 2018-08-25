@@ -165,7 +165,7 @@ Share files or directories between the users `user1@SERVERNAME` und `user2@SOME-
 
 ## Set up your own XMPP server on the Raspberry Pi under your own Domain
 
-This setup will result in a server which achieves 100% compatibility in the [Conversations Compliance Chart](https://compliance.conversations.im/).
+This setup will result in an XMPP server which achieves 100% compatibility in the [Conversations Compliance Chart](https://compliance.conversations.im/).
 
 Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the example file](./etc-ejabberd-ejabberd-yml). 
 

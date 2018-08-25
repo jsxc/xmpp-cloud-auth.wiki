@@ -162,7 +162,7 @@ Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `
 
 ## Eigenen XMPP-Server auf dem Raspberry Pi unter der eigenen Domain aufsetzen
 
-Dieses Setup ergibt einen Server mit 100% Kompatibilität in der [Conversations Compliance Chart](https://compliance.conversations.im/).
+Dieses Setup ergibt einen XMPP-Server mit 100% Kompatibilität in der [Conversations Compliance Chart](https://compliance.conversations.im/).
 
 `/etc/ejabberd/ejabberd.yml` mit dem [Inhalt der Beispieldatei füllen](./etc-ejabberd-ejabberd-yml).
 
