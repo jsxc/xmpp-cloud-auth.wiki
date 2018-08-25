@@ -168,44 +168,11 @@ Dieses Setup ergibt einen XMPP-Server mit 100% Kompatibilität in der [Conversat
 
 Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.
 
-Passe `/etc/xcauth.conf` auf folgenden Inhalt an:
-```tcl
-# Example xcauth.py configuration file
-#
-# Preferably put this in /etc,
-# and make it readable only for the user the XMPP server is running under
-#
-# Config files are only supported if ConfigArgParse python module
-# is installed. Install e.g. using "pip install ConfigArgParse".
-# If "xcauth.py -h" shows the "-c" option, it is installed.
+Passe `/etc/xcauth.conf` so an, dass `url` (*API URL*) und `secret` (*Secure API token*) den Werten aus deiner Nextcloud entsprechen. Diese erhältst du wie folgt:
 
-# Type: ejabberd or prosody
-#
-type=ejabberd
+Als Nextcloud-Administrator navigierst du im Browser zu *Nextcloud→Settings→Administration→JavaScript XMPP Client* und setzt den Server type auf *External*. Weiter unten auf der Seite siehst du dann *API URL* und *Secure API token*. **Stelle unbedingt sicher, dass das *Secure API token* nict in falsche Hände fällt. Wer es kennt, kann dem XMPP-Server jeden beliebigen Nutzer vorgaukeln.**
 
-# URL: Where JSXC for Nextcloud (>=3.2.0) can be queried
-# Shown in the Nextcloud JSXC administration settings
-#
-url=https://SERVERNAME/index.php/apps/ojsxc/ajax/externalApi.php
-
-# Secret: Secure API token
-# Shown in the Nextcloud JSXC administration settings
-# :warning: Should not fall into the wrong hands!
-#
-#secret=0123456789ABCDEF
-secret=XXX-HIER-DAS-GEHEIMNIS-EINTRAGEN-XXX
-
-# Log: Log directory
-# In this directory, extauth.{log,err} will be created
-#
-log=/var/log/xcauth
-
-# Debug: Log more
-#
-#debug
-```
-
-Und führe folgende Kommandi aus:
+Danach führe folgende Kommandi aus:
 
 ```
 service xcauth restart

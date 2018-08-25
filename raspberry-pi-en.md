@@ -171,42 +171,9 @@ Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the e
 
 At a later time, you might want to adapt `loglevel` (less output with 3) and `acl`→`admin`→`users` (list of users that can send administrative commands) above.
 
-Modify `/etc/xcauth.conf` for the following contents (replace `SECURE-API-TOKEN` with the secure API token shown in the Nextcloud JSXC admin settings):
-```tcl
-# Example xcauth.py configuration file
-#
-# Preferably put this in /etc,
-# and make it readable only for the user the XMPP server is running under
-#
-# Config files are only supported if ConfigArgParse python module
-# is installed. Install e.g. using "pip install ConfigArgParse".
-# If "xcauth.py -h" shows the "-c" option, it is installed.
+Modify `/etc/xcauth.conf` so that `url` (*API URL*) and `secret` (*Secure API token*) from your Nextcloud. You obtain these values as follows:
 
-# Type: ejabberd or prosody
-#
-type=ejabberd
-
-# URL: Where JSXC for Nextcloud (>=3.2.0) can be queried
-# Shown in the Nextcloud JSXC administration settings
-#
-url=https://SERVERNAME/index.php/apps/ojsxc/ajax/externalApi.php
-
-# Secret: Secure API token
-# Shown in the Nextcloud JSXC administration settings
-# :warning: Should not fall into the wrong hands!
-#
-#secret=0123456789ABCDEF
-secret=SECURE-API-TOKEN
-
-# Log: Log directory
-# In this directory, extauth.{log,err} will be created
-#
-log=/var/log/xcauth
-
-# Debug: Log more
-#
-#debug
-```
+In your Browser, as an administrator of your Nextcloud, navigate to *Nextcloud→Settings→Administration→JavaScript XMPP Client* and change the Server type to *External*. Further down on the page, you will see *API URL* and *Secure API token*. **Make sure the *Secure API token* does not fall into the wrong hands, as it can be used to impersonate any user to the XMPP server**
 
 Execute the following commands:
 
