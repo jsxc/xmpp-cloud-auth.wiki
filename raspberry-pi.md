@@ -189,6 +189,8 @@ openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 
 *Das `openssl dhparam`-Kommando kann auf einem Raspberry Pi auch über ein halbe Stunde dauern. Wem das zu lange ist, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./etc-ejabberd-dhparams-pem) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
 
+Weiter geht es hier:
+
 ```
 chown xcauth:xcauth /etc/xcauth.conf
 chmod 640 /etc/xcauth.conf
