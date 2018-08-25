@@ -146,6 +146,9 @@ apache2ctl start
 
 :wrench: (Mindestens) zwei Benutzer anlegen.
 
+:warning: Diese Nutzernamen sollten nur aus ASCII-Kleinbuchstaben
+(`a`…`z`), Ziffern (`0`…`9`) oder dem Bindestrich (`-`) bestehen. Vermeide insbesondere Leereichen und das `@`.
+
 :wrench: Beide Benutzer in eine Gruppe geben (z.B. 'Vorreiter').
 
 ## :eyes: Ausprobieren: Internen Chat

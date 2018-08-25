@@ -145,6 +145,8 @@ apache2ctl start
 
 :wrench: Create (at least) two users for the following experiments.
 
+:warning: These usernames should only consist of lower case ASCII letters (`a`…`z`), digits (`0`…`9`), and the dash (`-`). Especially no spaces or `@` signs.
+
 :wrench: Put these users into one group for additional comfort later. If you have no idea how to name your group, call it 'Pioneers'.
 
 ## :eyes: Milestone 1: Try the internal chat
