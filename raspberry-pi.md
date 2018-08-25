@@ -10,33 +10,42 @@
 
 ## Erste Schritte
 
-* Auf dem Router:
-  - Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
-  - Ports 80, 443, 5222, 5223, 5269 und 7777 vom Router auf den Raspberry Pi weiterleiten
-  - DynDNS-Provider aktivieren (bei dynamischer IP-Adresse)
-  - Wenn möglich zusätzliche [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
-    Auch ohne diese ist Text- und Videochat 1:1 möglich; Einschränkungen existieren bei:
-    * Gruppenchats: Sind nur zwischen den lokalen Nutzern möglich; Mitglieder aus der Föderation können nicht teilnehmen.
-    * Auf XMPP aufbauende soziale Netzwerkfunktionen wie sie z.B. von
-      [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
-      zur Verfügung gestellet werden, können nicht
-      genutzt werden (die Chatfunktionen von Movim sind davon nicht betroffen).
-* Auf dem Raspberry Pi (oder einem sonstigen Rechner):
-  - [Raspbian](http://raspbian.org/) *Stretch* installieren.
-  - Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden
+:warning: Die einzelnen Schritte, die zur Konfiguration des Geräts beitragen, sind mit einem Schraubenschlüssel (:wrench:) gekennzeichnet.
 
-In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den beim DynDNS-Provider registrierten Servernamen ersetzt werden.
+:wrench: Auf dem Router:
+
+- Dem Raspberry Pi eine (interne) fixe Adresse zuweisen
+- Ports 80, 443, 5222, 5223, 5269 und 7777 vom Router auf den Raspberry Pi weiterleiten
+- DynDNS-Provider aktivieren (bei dynamischer IP-Adresse)
+- Wenn möglich zusätzliche [DNS-Einträge dafür aktivieren](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
+  Auch ohne diese ist Text- und Videochat 1:1 möglich; Einschränkungen existieren bei:
+  * Gruppenchats: Sind nur zwischen den lokalen Nutzern möglich; Mitglieder aus der Föderation können nicht teilnehmen.
+  * Auf XMPP aufbauende soziale Netzwerkfunktionen wie sie z.B. von
+    [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
+    zur Verfügung gestellet werden, können nicht
+    genutzt werden (die Chatfunktionen von Movim sind davon nicht betroffen).
+
+:wrench: Auf dem Raspberry Pi (oder einem sonstigen Rechner):
+
+- [Raspbian](http://raspbian.org/) *Stretch* installieren.
+- Optional: Grössere externe Platte anhängen und in `/var/www/nextcloud/data` einbinden
+
+:loudspeaker: In allen folgenden Texten soll das gross geschriebene `SERVERNAME` durch den beim DynDNS-Provider registrierten Servernamen ersetzt werden.
 
 ## Installieren der Software
 
-* Wenn du `ssh` noch nicht aktiviert hast, dann [nutze bitte `raspi-config` um es zu aktivieren](https://www.raspberrypi.org/documentation/remote-access/ssh/)
-* Login mit `ssh` aus einem Terminalfenster (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
-  Username: "pi"
-  Passwort: "raspberry"
-* Solltest du es noch nicht gemacht haben ändere dein Passwort (`passwd`), bevor jemand anders die Kontrolle über das Gerät übernimmt
-* Die folgenden Tätigkeiten als Superuser ausführen: `sudo -s`
+:wrench: Wenn du `ssh` noch nicht aktiviert hast, dann [nutze bitte `raspi-config` um es zu aktivieren](https://www.raspberrypi.org/documentation/remote-access/ssh/)
 
-* Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
+:wrench: Login mit `ssh` aus einem Terminalfenster (oder auf Windows: [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))
+
+- Username: "pi"
+- Passwort: "raspberry"
+
+:wrench: Solltest du es noch nicht gemacht haben ändere dein Passwort (`passwd`), bevor jemand anders die Kontrolle über das Gerät übernimmt
+
+:wrench: Die folgenden Tätigkeiten als Superuser ausführen: `sudo -s`
+
+:wrench: Softwarepakete installieren (Apache+PHP, Let's Encrypt/CertBot, ejabberd und git)
 ```
 apt update && apt upgrade
 apt install dirmngr
@@ -52,9 +61,9 @@ apt install python-certbot-apache xcauth python3-bsddb3 python3-systemd
 
 :warning: Bei Problemen mit den PHP-Modulen [hilft die Nextcloud-Installationsanleitung weiter](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
-* [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
+:wrench: [Automatische Sicherheitsupdates aktivieren](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
 
-* Download von Nextcloud:
+:wrench: Download und Auspacken von Nextcloud:
 ```
 cd /var/www
 wget https://download.nextcloud.com/server/releases/latest.tar.bz2
@@ -65,7 +74,7 @@ rm latest.tar.bz2
 
 ## Konfiguration von Apache inklusive HTTPS
 
-Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren
+:wrench: Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren
 (angepasst aus der [Nextcloud-Admin-Doku](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#apache-web-server-configuration)):
 ```apache
 <VirtualHost *:80>
@@ -92,7 +101,8 @@ Diesen Inhalt in `/etc/apache2/sites-available/000-default.conf` kopieren
  SetEnv HTTP_HOME /var/www/nextcloud
 </Directory>
 ```
-Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
+:wrench: Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
+
 ```apache
 <VirtualHost *:80>
   ServerName userdata.SERVERNAME
@@ -108,7 +118,7 @@ Diesen Inhalt in `/etc/apache2/sites-available/userdata.conf` kopieren:
 </VirtualHost>
 ```
 
-Die Konfiguration fertigstellen:
+:wrench: Die Konfiguration fertigstellen:
 
 ```sh
 mkdir --mode=660 /var/www/userdata
@@ -117,7 +127,7 @@ a2enmod headers env dir mime proxy proxy_http
 a2ensite userdata
 ```
 
-HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
+:wrench: HTTPS-Verschlüsselung (und Zertifikatserneuerung) aktivieren:
 
 (wenn die zusätzlichen DNS-Einträge nicht gemacht wurden, dann lautet `certbot`-Zeile stattdessen `certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S`)
 
@@ -132,11 +142,11 @@ apache2ctl start
 
 ## Nextcloud konfigurieren
 
-* Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (*JavaScript XMPP Client* in *social*) installieren.
+:wrench: Mit dem Webbrowser auf den Hostnamen verbinden und Nextcloud konfigurieren (`sqlite` als Datenbank nutzen; kann später [jederzeit geändert werden](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)) und die `JSXC`-App (*JavaScript XMPP Client* in *social*) installieren.
 
-* (Mindestens) zwei Benutzer anlegen.
+:wrench: (Mindestens) zwei Benutzer anlegen.
 
-* Beide Benutzer in eine Gruppe geben (z.B. 'Vorreiter').
+:wrench: Beide Benutzer in eine Gruppe geben (z.B. 'Vorreiter').
 
 ## :eyes: Ausprobieren: Internen Chat
 
@@ -148,7 +158,7 @@ Dazu am besten zwei verschiedene Rechner verwenden (später notwendig zum Test v
 
 ## Föderierten Chat aktivieren
 
-`Nextcloud`→`Einstellungen`→`JavaScript XMPP Client`: Managed Chat aktivieren
+:wrench: `Nextcloud`→`Einstellungen`→`JavaScript XMPP Client`: Managed Chat aktivieren
 
 ## :eyes: Ausprobieren: Föderierten Chat
 
@@ -166,17 +176,17 @@ Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `
 
 Dieses Setup ergibt einen XMPP-Server mit 100% Kompatibilität in der [Conversations Compliance Chart](https://compliance.conversations.im/).
 
-`/etc/ejabberd/ejabberd.yml` mit dem [Inhalt der Beispieldatei füllen](./etc-ejabberd-ejabberd-yml).
+:wrench: `/etc/ejabberd/ejabberd.yml` mit dem [Inhalt der Beispieldatei füllen](./etc-ejabberd-ejabberd-yml).
 
-Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.
+:wrench: (Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.)
 
-Passe `/etc/xcauth.conf` so an, dass `url` (*API URL*) und `secret` (*Secure API token*) den Werten aus deiner Nextcloud entsprechen. Diese erhältst du wie folgt:
+:wrench: Passe `/etc/xcauth.conf` so an, dass `url` (*API URL*) und `secret` (*Secure API token*) den Werten aus deiner Nextcloud entsprechen. Diese erhältst du wie folgt:)
 
 Als Nextcloud-Administrator navigierst du im Browser zu *Nextcloud→Settings→Administration→JavaScript XMPP Client* und setzt den Server type auf *External*. Weiter unten auf der Seite siehst du dann *API URL* und *Secure API token*. **Stelle unbedingt sicher, dass das *Secure API token* nict in falsche Hände fällt. Wer es kennt, kann dem XMPP-Server jeden beliebigen Nutzer vorgaukeln.**
 
-Aktiviere (d.h. lösche das führende `#`) der Zeile `ejabberdctl=/usr/sbin/xcejabberdctl` in `/etc/xcauth.conf` um die automatische Pflege der Shared Roster Groups zu aktivieren. Als Ergebnis sieht jeder Nextcloud-User alle anderen Mitglieder seiner Gruppen im Roster und darf auch deren Präsenzstatus sehen.
+:wrench: Aktiviere (d.h. lösche das führende `#`) der Zeile `ejabberdctl=/usr/sbin/xcejabberdctl` in `/etc/xcauth.conf` um die automatische Pflege der Shared Roster Groups zu aktivieren. Als Ergebnis sieht jeder Nextcloud-User alle anderen Mitglieder seiner Gruppen im Roster und darf auch deren Präsenzstatus sehen.
 
-Danach führe folgende Kommandi aus:
+:wrench: Danach führe folgende Kommandi aus:
 
 ```
 chown -R xcauth:xcauth /etc/xcauth.conf /var/{lib,log}/xcauth
@@ -188,13 +198,13 @@ openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 
 *Das `openssl dhparam`-Kommando kann auf einem Raspberry Pi auch über ein halbe Stunde dauern. Wem das zu lange ist, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./etc-ejabberd-dhparams-pem) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
 
-Weiter geht es hier:
+:wrench: Weiter geht es hier:
 
 ```
 service ejabberd restart
 ```
 
-Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
+:wrench: Jetzt in den Nextcloud-JSXC-Einstellungen noch folgendes ändern:
 
 :warning: Ignoriere "BOSH server unreachable"-Fehler bis du **sowohl** *XMPP Domain* **als auch** *BOSH URL* angepasst hast.
 

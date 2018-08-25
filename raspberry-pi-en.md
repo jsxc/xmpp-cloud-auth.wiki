@@ -10,31 +10,40 @@
 
 ## Basic setup
 
-* On your Router:
-  - Assign the Raspberry Pi an (internal) fixed IP address
-  - Forward ports 80, 443, 5222, 5223, 5269, and 7777 on the router to the Raspberry Pi
-  - Activate DynDNS with a Provider (assuming you have a dynamic IP address only)
-  - If possible, add the following [DNS entries](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
-    Even without them, 1:1 text and video chat works, but you will experience the following restrictions:
-    * Group chats: Are only possible between local users; members in the federation cannot join your group chats
-    * Social network functions on top of XMPP will not work, e.g. those provided by
-      [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
-* On the Raspberry Pi
-  - Install [Raspbian](http://raspbian.org/) *Stretch*
-  - Optional: Attach an external disk and mount it at `/var/www/nextcloud/data` (after creating the path)
+:warning: The individual steps which need to be executed to configure the device have been marked with a wrench icon (:wrench:).
 
-In the following code snippets, a capital `SERVERNAME` should be replaced with the name you got from your DynDNS provider.
+:wrench: On your Router:
+
+- Assign the Raspberry Pi an (internal) fixed IP address
+- Forward ports 80, 443, 5222, 5223, 5269, and 7777 on the router to the Raspberry Pi
+- Activate DynDNS with a Provider (assuming you have a dynamic IP address only)
+- If possible, add the following [DNS entries](https://github.com/jsxc/xmpp-cloud-auth/wiki/dns).
+  Even without them, 1:1 text and video chat works, but you will experience the following restrictions:
+  * Group chats: Are only possible between local users; members in the federation cannot join your group chats
+  * Social network functions on top of XMPP will not work, e.g. those provided by
+    [Movim](https://netfuture.ch/2016/10/federated-xmpp-chat-and-more-with-movim-a-success-story/)
+
+:wrench: On the Raspberry Pi:
+
+- Install [Raspbian](http://raspbian.org/) *Stretch*
+- Optional: Attach an external disk and mount it at `/var/www/nextcloud/data` (after creating the path)
+
+:loudspeaker: In the following code snippets, a capital `SERVERNAME` should be replaced with the name you got from your DynDNS provider.
 
 ## Install the software
 
-* If your Raspberry Pi has not yet enabled `ssh` access, [follow these steps to enable `ssh`](https://www.raspberrypi.org/documentation/remote-access/ssh/)
-* Log in to the Raspberry Pi using `ssh` from a Terminal window (on Windows, use [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
-  User name: "pi"
-  Passwort: "raspberry"
-* If not already done, change the password using the `passwd` command, before anyone else takes control of your device
-* All the following commands will be executed as the superuser: `sudo -s`
+:wrench: If your Raspberry Pi has not yet enabled `ssh` access, [follow these steps to enable `ssh`](https://www.raspberrypi.org/documentation/remote-access/ssh/)
 
-* Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
+:wrench: Log in to the Raspberry Pi using `ssh` from a Terminal window (on Windows, use [`putty`](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html))  
+
+* User name: "pi"
+* Passwort: "raspberry"
+
+:wrench: If not already done, change the password using the `passwd` command, before anyone else takes control of your device
+
+:wrench: All the following commands will be executed as the superuser: `sudo -s`
+
+:wrench: Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
 ```
 apt update && apt upgrade
 apt install dirmngr
@@ -50,9 +59,9 @@ apt install python-certbot-apache xcauth python3-bsddb3 python3-systemd
 
 :warning: If you have trouble with the PHP modules, [check the Nextcloud installation instructions](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
-* Install [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
+:wrench: Install [automatic security updates](https://wiki.debian.org/UnattendedUpgrades): `apt install unattended-upgrades`
 
-* Download the latest version of Nextcloud:
+:wrench: Download the latest version of Nextcloud:
 ```
 cd /var/www
 wget https://download.nextcloud.com/server/releases/latest.tar.bz2
@@ -64,7 +73,7 @@ rm latest.tar.bz2
 
 ## Configuration of Apache including HTTPS
 
-Replace the contents of `/etc/apache2/sites-available/000-default.conf` with
+:wrench: the contents of `/etc/apache2/sites-available/000-default.conf` with
 (adapted from the [Nextcloud admin documentation](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#apache-web-server-configuration):
 ```apache
 <VirtualHost *:80>
@@ -91,7 +100,8 @@ Replace the contents of `/etc/apache2/sites-available/000-default.conf` with
  SetEnv HTTP_HOME /var/www/nextcloud
 </Directory>
 ```
-Create a new file `/etc/apache2/sites-available/userdata.conf` with these contents:
+
+:wrench: Create a new file `/etc/apache2/sites-available/userdata.conf` with these contents:
 ```apache
 <VirtualHost *:80>
   ServerName userdata.SERVERNAME
@@ -107,7 +117,7 @@ Create a new file `/etc/apache2/sites-available/userdata.conf` with these conten
 </VirtualHost>
 ```
 
-Finalize the configuration:
+:wrench: Finalize the configuration:
 
 ```sh
 mkdir --mode=660 /var/www/userdata
@@ -116,7 +126,7 @@ a2enmod headers env dir mime proxy proxy_http
 a2ensite userdata
 ```
 
-Activate HTTPS encryption (and automatic certificate renewal):
+:wrench: Activate HTTPS encryption (and automatic certificate renewal):
 
 (if you did not obtain the extra DNS entries, then instead of the `certbot` line below, use `certbot run --authenticator standalone --installer apache --redirect --uir --hsts --staple-ocsp -d $S`)
 
@@ -131,21 +141,21 @@ apache2ctl start
 
 ## Configure Nextcloud
 
-* Point your Webbrowser to the host name and configure Nextcloud (keep `sqlite` as the database for now; if you want, you can [change it later, if the need arises](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)). Install the `JSXC` App (*JavaScript XMPP Client* in *social*).
+:wrench: Point your Webbrowser to the host name and configure Nextcloud (keep `sqlite` as the database for now; if you want, you can [change it later, if the need arises](https://docs.nextcloud.com/server/13/admin_manual/configuration_database/db_conversion.html)). Install the `JSXC` App (*JavaScript XMPP Client* in *social*).
 
-* Create (at least) two users for the following experiments.
+:wrench: Create (at least) two users for the following experiments.
 
-* Put these users into one group for additional comfort later. If you have no idea how to name your group, call it 'Pioneers'.
+:wrench: Put these users into one group for additional comfort later. If you have no idea how to name your group, call it 'Pioneers'.
 
 ## :eyes: Milestone 1: Try the internal chat
 
-Log in as two of the users and send messages. For this, we recommend two separate machines. Two machines are required for video chat (which we will see later), but if you use a different browser (e.g., Firefox and Chrome) or different containers within the same browser for each of the users, sending text messages does not require a second machine.
+:wrench: in as two of the users and send messages. For this, we recommend two separate machines. Two machines are required for video chat (which we will see later), but if you use a different browser (e.g., Firefox and Chrome) or different containers within the same browser for each of the users, sending text messages does not require a second machine.
 
 :cry: Disadvantage: This is a closed system and only works inside Nextcloud, not between different servers and only from the browser.
 
 ## Activate federated chat
 
-`Nextcloud`→`Settings`→`JavaScript XMPP Client`: Switch to *Managed Chat*, click *Register*. (This takes about 30 seconds; most of it is waiting for the required Let's Encrypt certificates.)
+:wrench: `Nextcloud`→`Settings`→`JavaScript XMPP Client`: Switch to *Managed Chat*, click *Register*. (This takes about 30 seconds; most of it is waiting for the required Let's Encrypt certificates.)
 
 ## :eyes: Milestone 2a: Try federated chat
 
@@ -169,17 +179,17 @@ Share files or directories between the users `user1@SERVERNAME` und `user2@SOME-
 
 This setup will result in an XMPP server which achieves 100% compatibility in the [Conversations Compliance Chart](https://compliance.conversations.im/).
 
-Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the example file](./etc-ejabberd-ejabberd-yml). 
+:wrench: Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the example file](./etc-ejabberd-ejabberd-yml). 
 
-At a later time, you might want to adapt `loglevel` (less output with 3) and `acl`→`admin`→`users` (list of users that can send administrative commands) above.
+(:wrench: At a later time, you might want to adapt `loglevel` (less output with 3) and `acl`→`admin`→`users` (list of users that can send administrative commands) above.)
 
-Modify `/etc/xcauth.conf` so that `url` (*API URL*) and `secret` (*Secure API token*) from your Nextcloud. You obtain these values as follows:
+:wrench: Modify `/etc/xcauth.conf` so that `url` (*API URL*) and `secret` (*Secure API token*) from your Nextcloud. You obtain these values as follows:
 
 In your Browser, as an administrator of your Nextcloud, navigate to *Nextcloud→Settings→Administration→JavaScript XMPP Client* and change the Server type to *External*. Further down on the page, you will see *API URL* and *Secure API token*. **Make sure the *Secure API token* does not fall into the wrong hands, as it can be used to impersonate any user to the XMPP server**
 
-Uncomment (=activate) the line `ejabberdctl=/usr/sbin/xcejabberdctl` in `/etc/xcauth.conf` to enable automatic maintenance of shared roster groups. As a result, a user will see the fellow Nextcloud group members in their roster, and be allowed to view their presence.
+:wrench: Uncomment (=activate) the line `ejabberdctl=/usr/sbin/xcejabberdctl` in `/etc/xcauth.conf` to enable automatic maintenance of shared roster groups. As a result, a user will see the fellow Nextcloud group members in their roster, and be allowed to view their presence.
 
-Execute the following commands:
+:wrench: Execute the following commands:
 
 ```
 chown -R xcauth:xcauth /etc/xcauth.conf /var/{lib,log}/xcauth
@@ -191,13 +201,13 @@ openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 
 *`openssl dhparam` can take more than half an hour on a Raspberry Pi. If it takes too long for your taste, you can stop it with `^C` and copy the contents of [a pre-generated `dhparams.pem`](./etc-ejabberd-dhparams-pem) into `/etc/ejabberd/dhaparams.pem`.*
 
-And then continue here:
+:wrench: And then continue here:
 
 ```
 service ejabberd restart
 ```
 
-Now change the Nextcloud JSXC settings as follows.
+:wrench: Now change the Nextcloud JSXC settings as follows.
 
 :warning: Ignore "BOSH server unreachable" errors until you have changed **both** *XMPP Domain* or *BOSH URL*.
 
@@ -209,7 +219,6 @@ Everything else is already set correctly by the *managed server* settings.
 * **:bangbang:Save settings:bangbang:** (at the very bottom of the page)
 
 :cry: For video chat, you need a STUN or better a TURN server, to facilitate setting up a connection between clients behind [NAT](https://en.wikipedia.org/wiki/Network_address_translation). This is not easily possible from a machine itself behind NAT or using a dynamic IP address. Therefore, we retain `turn.jsxc.ch`.
-
 
 ## :eyes: Milestone 3: Try the chat with your own domain
 
