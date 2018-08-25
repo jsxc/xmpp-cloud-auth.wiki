@@ -175,7 +175,7 @@ Als Nextcloud-Administrator navigierst du im Browser zu *Nextcloud→Settings→
 Danach führe folgende Kommandi aus:
 
 ```
-service xcauth restart
+xcrestart
 adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 ```
