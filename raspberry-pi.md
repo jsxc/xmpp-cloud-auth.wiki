@@ -46,7 +46,7 @@ echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-imagick php-xml php-zip
-apt install python-certbot-apache ejabberd xcauth
+apt install python-certbot-apache ejabberd xcauth python3-bsddb3
 ```
 :warning: Bei Problemen mit den PHP-Modulen [hilft die Nextcloud-Installationsanleitung weiter](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
 
@@ -180,7 +180,7 @@ adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 ```
 
-*Das `openssl dhparam`-Kommando kann auf einem Raspberry Pi auch über ein halbe Stunde dauern. Wem das zu lange st, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./etc-ejabberd-dhparams-pem) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
+*Das `openssl dhparam`-Kommando kann auf einem Raspberry Pi auch über ein halbe Stunde dauern. Wem das zu lange ist, kann es auch mit `^C` abbrechen und den Inhalt eines [vorgenerierten `dhparams.pem`](./etc-ejabberd-dhparams-pem) nach `/etc/ejabberd/dhaparams.pem` kopieren.*
 
 ```
 chown xcauth:xcauth /etc/xcauth.conf
