@@ -183,7 +183,7 @@ adduser ejabberd ssl-cert
 openssl dhparam -out /etc/ejabberd/dhparams.pem 2048
 ```
 
-*`openssl dhparam` can take more than 10 minutes on a Raspberry Pi. If it takes too long for your taste, you can stop it with `^C` and copy the contents of [a pre-generated `dhparams.pem`](./etc-ejabberd-dhparams-pem) into `/etc/ejabberd/dhaparams.pem`.*
+*`openssl dhparam` can take more than half an hour on a Raspberry Pi. If it takes too long for your taste, you can stop it with `^C` and copy the contents of [a pre-generated `dhparams.pem`](./etc-ejabberd-dhparams-pem) into `/etc/ejabberd/dhaparams.pem`.*
 
 ```
 chown xcauth:xcauth /etc/xcauth.conf
