@@ -45,14 +45,9 @@ apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8B48AD6246925553
 echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
+apt install -t stretch-backports ejabberd
 apt install apache2 libapache2-mod-php php-gd php-json php-sqlite3 php-curl php-mbstring php-intl php-imagick php-xml php-zip
 apt install python-certbot-apache xcauth python3-bsddb3 python3-systemd
-```
-
-:pushpin: Eigentlich sollte man erwarten, dass bei `apt install ejabberd` die neuest Version aus den *backports* installiert werden sollte. Aus unbekannten Gründen funktioniert dies leider nicht, da es die Version aus der Standarddistribution installiert. 
-Um wirklich die *backports*-Version zu installieren, muss folgendes unhandliche Kommando genutzt werden (Versionsnummern entsprechen dem Stand von 2018-08-25):
-```
-apt install ejabberd=18.06-1~bpo9+1 erlang-lager=3.6.4-2~bpo9+1 erlang-p1-cache-tab=1.0.14-1~bpo9+1 erlang-p1-iconv=1.0.8-1~bpo9+1 erlang-p1-stringprep=1.0.12-1~bpo9+1 erlang-p1-xml=1.1.32-1~bpo9+1 erlang-p1-xmpp=1.2.2-1~bpo9+1 erlang-p1-tls=1.0.23-1~bpo9+1 erlang-p1-utils=1.0.12-1~bpo9+1 erlang-p1-xmpp=1.2.2-1~bpo9+1 erlang-p1-yaml=1.0.15-1~bpo9+1 erlang-p1-zlib=1.0.4-2~bpo9+1
 ```
 
 :warning: Bei Problemen mit den PHP-Modulen [hilft die Nextcloud-Installationsanleitung weiter](https://docs.nextcloud.com/server/14/admin_manual/installation/source_installation.html#prerequisites-for-manual-installation)
