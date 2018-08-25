@@ -177,6 +177,8 @@ Modify `/etc/xcauth.conf` so that `url` (*API URL*) and `secret` (*Secure API to
 
 In your Browser, as an administrator of your Nextcloud, navigate to *Nextcloud→Settings→Administration→JavaScript XMPP Client* and change the Server type to *External*. Further down on the page, you will see *API URL* and *Secure API token*. **Make sure the *Secure API token* does not fall into the wrong hands, as it can be used to impersonate any user to the XMPP server**
 
+Uncomment (=activate) the line `ejabberdctl=/usr/sbin/xcejabberdctl` in `/etc/xcauth.conf` to enable automatic maintenance of shared roster groups. As a result, a user will see the fellow Nextcloud group members in their roster, and be allowed to view their presence.
+
 Execute the following commands:
 
 ```
