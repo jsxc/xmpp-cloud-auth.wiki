@@ -1,6 +1,6 @@
 # Example `dhparams.pem`
 
-If [generating `dhparams.pem` on your machine is too slow](./raspberry-pi-en), run it on a faster machine. If you still think it is too slow, use the following file. [I have generated them in good faith, but there is no way you can tell.](https://www.cryptologie.net/article/332/openssl-dhparam-2048/)
+If [generating `dhparams.pem` on your machine is too slow](./raspberry-pi-en), run it on a faster machine. If you still think it is too slow, use the following file. [I have generated them in good faith, but there is no way you can tell.](https://www.cryptologie.net/article/332/openssl-dhparam-2048/) So, whenever possible, generate your own.
 
 ```PEM
 -----BEGIN DH PARAMETERS-----
