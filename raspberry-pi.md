@@ -51,7 +51,7 @@ apt update && apt upgrade
 apt install dirmngr
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8B48AD6246925553
-echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
+echo deb https://dl.jsxc.org stable main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
 apt install -t stretch-backports ejabberd
