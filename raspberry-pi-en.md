@@ -181,7 +181,7 @@ Share files or directories between the users `user1@SERVERNAME` und `user2@SOME-
 
 This setup will result in an XMPP server which achieves 100% compatibility in the [Conversations Compliance Chart](https://compliance.conversations.im/).
 
-:wrench: Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the example file](./etc-ejabberd-ejabberd-yml). 
+:wrench: Replace the contents of `/etc/ejabberd/ejabberd.yml` with the [contents of the example file `/etc/ejabberd/ejabberd.yml-xcauth-example](./etc-ejabberd-ejabberd-yml), replacing `SERVERNAME` as usual.
 
 (:wrench: At a later time, you might want to adapt `loglevel` (less output with 3) and `acl`→`admin`→`users` (list of users that can send administrative commands) above.)
 
