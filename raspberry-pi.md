@@ -179,7 +179,7 @@ Zwischen zwei Nextcloud/JSXC-Usern Dateien/Verzeichnisse teilen. Z.B. zwischen `
 
 Dieses Setup ergibt einen XMPP-Server mit 100% Kompatibilität in der [Conversations Compliance Chart](https://compliance.conversations.im/).
 
-:wrench: `/etc/ejabberd/ejabberd.yml` mit dem [Inhalt der Beispieldatei `/etc/ejabberd/ejabberd.yml-xcauth-example` füllen](./etc-ejabberd-ejabberd-yml) und `SERVERNAME` wie üblich ersetzen.
+:wrench: `/etc/ejabberd/ejabberd.yml` mit dem [Inhalt der Beispieldatei `/etc/ejabberd/ejabberd.yml-xcauth-example` füllen](https://github.com/jsxc/xmpp-cloud-auth/blob/master/tools/ejabberd.yml) und `SERVERNAME` wie üblich ersetzen.
 
 :wrench: (Zu einem späteren Zeitpunkt willst du vielleicht `loglevel` (weniger Output mit 3) und `acl`→`admin`→`user` (die Liste derer, welche administrative Kommandos versenden dürfen) anpassen.)
 
