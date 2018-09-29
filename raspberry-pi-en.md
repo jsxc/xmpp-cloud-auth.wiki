@@ -46,7 +46,7 @@
 :wrench: Install the software (Apache+PHP, Let's Encrypt/CertBot, ejabberd, and git)
 ```
 apt update && apt upgrade
-apt install dirmngr
+apt install dirmngr apt-transport-https
 echo deb http://http.debian.net/debian stretch-backports main > /etc/apt/sources.list.d/backports.list
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8B48AD6246925553
 echo deb https://dl.jsxc.org stable main > /etc/apt/sources.list.d/jsxc.list
