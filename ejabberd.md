@@ -753,7 +753,7 @@ modules:
     access: register
   mod_roster:
     versioning: true
-    store_current_id: true
+    store_current_id: false
   mod_shared_roster: {}
   mod_stats: {}
   mod_time: {}
@@ -916,5 +916,9 @@ If you installed the above file, you can ignore this.
  ##
  ## Authentication using ODBC
 ```
+
+:warning: Note that in previous versions of this file, `store_current_id` was set to `true`.
+This interferes with shared roster groups. So if you want to have shared roster groups,
+make sure you have `store_current_id: false` in your `mod_roster` config.
 
 Next: [Configuring *Nextcloud*](nextcloud)
