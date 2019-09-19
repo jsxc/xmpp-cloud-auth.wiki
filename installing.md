@@ -12,8 +12,7 @@ Download the [latest Nextcloud version](https://nextcloud.com/install/#instructi
 
 ```sh
 sudo -s
-echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/js
-xc.list
+echo deb https://dl.jsxc.org nightly main > /etc/apt/sources.list.d/jsxc.list
 wget -qO - https://dl.jsxc.org/archive.key | apt-key add -
 apt update
 apt install letsencrypt python-letsencrypt-apache apache2 libapache2-mod-php php-gd php-json php-curl php-mbstring php-intl php-imagick php-xml php-zip php-sqlite3
